@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# turbo
+.turbo/
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+API.txt
+
+# case study source material (not ours to redistribute)
+*.pdf
+
+# model cache (Transformers.js downloads)
+.cache/
+models/
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# local data volumes
+.docker-data/

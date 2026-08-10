@@ -14,6 +14,7 @@ export default tseslint.config(
       "**/.turbo/**",
       "**/node_modules/**",
       "**/next-env.d.ts",
+      "packages/db/generated/**",
       "corpus/**",
     ],
   },

@@ -1,10 +1,23 @@
-/**
- * Database access.
- *
- * Owns the Prisma schema and exports a single shared client, so the API server and the
- * ingestion CLI do not each open their own connection pool.
- *
- * Filled in during stage 2 (schema, migration and seed data).
- */
+import { PrismaClient } from "../generated/client/index.js";
 
-export const DB_PACKAGE = "@lumen/db" as const;
+export * from "../generated/client/index.js";
+
+/**
+ * A single shared Prisma client.
+ *
+ * Each PrismaClient opens its own connection pool, so creating one per import would
+ * exhaust Postgres connections. In development the instance is cached on globalThis
+ * because hot reload re-evaluates modules on every file change, which would otherwise
+ * leak a new pool per save.
+ */
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+
+export const db =
+  globalForPrisma.prisma ??
+  new PrismaClient({
+    log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
+  });
+
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = db;
+}

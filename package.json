@@ -16,7 +16,10 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,js,json,md,yaml,yml,css}\"",
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
-    "infra:reset": "docker compose down -v && docker compose up -d"
+    "infra:reset": "docker compose down -v && docker compose up -d",
+    "db:migrate": "pnpm --filter @lumen/db migrate:deploy",
+    "db:seed": "pnpm --filter @lumen/db seed",
+    "db:studio": "pnpm --filter @lumen/db studio"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",

@@ -3,11 +3,15 @@ packages:
   - "packages/*"
 
 # pnpm blocks package install scripts by default, because a postinstall script is an
-# easy place to hide malicious code. These two are explicitly allowed:
-#   esbuild - the bundler behind tsx and tsup; its script fetches the native binary
-#   sharp   - image processing used by Next.js; its script links the native binary
+# easy place to hide malicious code. These are explicitly allowed:
+#   esbuild        - the bundler behind tsx and tsup; its script fetches the native binary
+#   sharp          - image processing used by Next.js; its script links the native binary
+#   prisma engines - Prisma downloads the query engine binary for the current platform
 allowBuilds:
+  "@prisma/client": true
+  "@prisma/engines": true
   esbuild: true
+  prisma: true
   sharp: true
 
 # A catalog defines a dependency version once for the whole monorepo. Packages then

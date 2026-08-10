@@ -1,0 +1,208 @@
+// Prisma schema for the Lumen RAG system.
+//
+// Postgres owns everything except the vectors themselves: users, the document catalogue,
+// chunk text, ingestion history and query analytics. Qdrant owns the embeddings and is
+// linked back to this database through Chunk.vectorId.
+//
+// Chunk text is deliberately stored here as well as in the Qdrant payload, because BM25
+// keyword search needs to read every chunk's words to build its index, and scanning is
+// what a relational database is for.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------------------
+// Auth
+// ---------------------------------------------------------------------------------------
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  name         String
+  /// argon2id hash. The plaintext password is never stored or logged.
+  passwordHash String
+  role         Role       @default(USER)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  queries      QueryLog[]
+
+  @@map("users")
+}
+
+// ---------------------------------------------------------------------------------------
+// Corpus
+// ---------------------------------------------------------------------------------------
+
+/// Where a document sits in the corpus. Derived from the folder it lives in, and used
+/// both as a retrieval filter and as a grouping in the dashboard.
+enum DocType {
+  REFERENCE
+  GUIDE
+  CHANGELOG
+  CLIENT_BRIEF
+  DELIVERY_REPORT
+  MEETING_NOTE
+  POSTMORTEM
+}
+
+/// Whether a document still reflects current practice. Detected from the document text at
+/// ingest time (for example "DEPRECATED", "Status: deprecated", "superseded by") so that
+/// retrieval can demote stale guidance instead of quoting it as if it were current.
+enum DocStatus {
+  CURRENT
+  DEPRECATED
+}
+
+/// The result of the most recent attempt to index this document.
+enum IndexState {
+  PENDING
+  INDEXED
+  FAILED
+  REMOVED
+}
+
+model Document {
+  id String @id @default(uuid())
+
+  /// Path relative to the corpus root, e.g. "delivery-reports/2025-05-bubble-bakery.md".
+  /// Unique, so re-running ingestion updates a document rather than duplicating it.
+  sourcePath String @unique
+  title      String
+  docType    DocType
+
+  /// Parsed from the filename where the corpus encodes it, e.g. "bubble-bakery" and
+  /// "2025-05" from "2025-05-bubble-bakery.md". Null for documents that have no client
+  /// or no period. Both are prefixed onto chunk text before embedding, which is what
+  /// keeps ninety structurally identical delivery reports distinguishable.
+  client String?
+  period String?
+
+  status DocStatus @default(CURRENT)
+  /// Title of the document that replaces this one, when the text names a successor.
+  supersededBy String?
+
+  /// SHA-256 of the file contents. Ingestion compares this to decide whether a document
+  /// needs re-embedding, which is what makes re-indexing incremental rather than a full
+  /// rebuild every time.
+  contentHash String
+  byteSize    Int
+
+  indexState IndexState @default(PENDING)
+  /// Why the last indexing attempt failed, surfaced in the dashboard.
+  indexError String?
+  chunkCount Int        @default(0)
+  indexedAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  chunks Chunk[]
+
+  @@index([docType])
+  @@index([status])
+  @@index([indexState])
+  @@map("documents")
+}
+
+model Chunk {
+  id         String   @id @default(uuid())
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  /// Position within the document, so citations can be shown in reading order.
+  ordinal Int
+  /// The markdown heading this chunk came from, used as a citation label.
+  heading String?
+  /// The chunk as it is shown to the user and scored by BM25 — without the provenance
+  /// prefix that is added only for embedding.
+  content String
+  /// Rough token count, used to budget how much context is sent to the LLM.
+  tokenCount Int
+
+  /// The point id for this chunk inside Qdrant. Stored so a document deleted here can
+  /// have its vectors removed there in the same operation.
+  vectorId String @unique
+
+  createdAt DateTime @default(now())
+
+  @@unique([documentId, ordinal])
+  @@index([documentId])
+  @@map("chunks")
+}
+
+// ---------------------------------------------------------------------------------------
+// Observability
+// ---------------------------------------------------------------------------------------
+
+enum RunTrigger {
+  CLI
+  DASHBOARD
+  WATCHER
+}
+
+enum RunStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+/// One row per ingestion run. This is what makes ingestion observable: the dashboard
+/// renders these rows directly, so it is always clear what was indexed, when, and whether
+/// it worked.
+model IngestionRun {
+  id         String     @id @default(uuid())
+  trigger    RunTrigger
+  status     RunStatus  @default(RUNNING)
+  startedAt  DateTime   @default(now())
+  finishedAt DateTime?
+
+  filesScanned   Int @default(0)
+  documentsAdded Int @default(0)
+  /// Content hash changed, so the document was re-chunked and re-embedded.
+  documentsUpdated Int @default(0)
+  /// Content hash unchanged, so embedding was skipped entirely.
+  documentsSkipped Int @default(0)
+  /// File no longer present in the corpus; its chunks were removed.
+  documentsRemoved Int @default(0)
+  chunksIndexed    Int @default(0)
+
+  error String?
+
+  @@index([startedAt])
+  @@map("ingestion_runs")
+}
+
+/// One row per search. Powers the dashboard analytics and, just as usefully, makes it
+/// possible to see which questions the system refused to answer.
+model QueryLog {
+  id     String  @id @default(uuid())
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  question   String
+  /// Chunks remaining after reranking.
+  resultCount Int
+  /// Rerank score of the best chunk. Below the confidence threshold the system refuses
+  /// to answer, so this column explains why a given question was refused.
+  topScore   Float?
+  answered   Boolean
+  latencyMs  Int
+
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([answered])
+  @@map("query_logs")
+}

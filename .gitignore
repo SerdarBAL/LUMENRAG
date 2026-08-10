@@ -13,6 +13,9 @@ next-env.d.ts
 # turbo
 .turbo/
 
+# prisma client is generated from schema.prisma at install time
+packages/db/generated/
+
 # environment / secrets
 .env
 .env.*

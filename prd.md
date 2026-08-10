@@ -13,11 +13,11 @@ store and answers natural-language questions about them with grounded, cited ans
 
 Three surfaces, one retrieval engine:
 
-| Surface | Who | What it does |
-| --- | --- | --- |
-| **Chat page** | any signed-in user | Ask a question, see the answer with citations and the passages it came from |
-| **Dashboard** | admin only | Documents and their index status, ingestion runs, index health, search analytics |
-| **MCP server** | external MCP clients | The same search, exposed as a callable tool |
+| Surface        | Who                  | What it does                                                                     |
+| -------------- | -------------------- | -------------------------------------------------------------------------------- |
+| **Chat page**  | any signed-in user   | Ask a question, see the answer with citations and the passages it came from      |
+| **Dashboard**  | admin only           | Documents and their index status, ingestion runs, index health, search analytics |
+| **MCP server** | external MCP clients | The same search, exposed as a callable tool                                      |
 
 The rule that shapes everything: **when the corpus does not contain the answer, say so.**
 No invented citations.
@@ -64,20 +64,20 @@ vacation policy). Correct behaviour is an honest refusal with no citation.
 
 ## 3. Technology decisions
 
-| Layer | Choice | Rationale |
-| --- | --- | --- |
-| Monorepo | pnpm workspaces + Turborepo | Native workspace support, cached task graph, minimal config |
-| Frontend | Next.js 15 (App Router) + Tailwind CSS | Required by the case; App Router gives server-side route protection |
-| Backend | Fastify + Zod | Fast, first-class TypeScript, schema validation that also generates types |
-| Relational DB | PostgreSQL + Prisma | Users, documents, chunks, ingestion runs, query logs |
-| Vector store | Qdrant (Docker) | Named vectors, payload filtering, strong filter+search performance |
-| Embeddings | `bge-base-en-v1.5` via Transformers.js, in-process | 768-dim, ~110 MB quantized, CPU-only, no API key, keeps the project 100% TypeScript |
-| Keyword search | BM25 implemented in `packages/core` (~60 LOC) | No black box; fully explainable. In-memory is correct at this corpus size |
-| Fusion | Reciprocal Rank Fusion (RRF) | Rank-based, needs no score normalization between two very different scoring systems |
-| Reranking | `ms-marco-MiniLM-L-6-v2` cross-encoder via Transformers.js | ~23 MB, CPU, applied to top-20 only |
-| Generation | Groq `llama-3.3-70b-versatile`, streaming | Available API key; very low latency |
-| Auth | JWT (jose) + argon2, httpOnly cookies | Shared secret verified by both Next.js middleware and Fastify |
-| MCP | `@modelcontextprotocol/sdk` (TypeScript) | Official SDK |
+| Layer          | Choice                                                     | Rationale                                                                           |
+| -------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Monorepo       | pnpm workspaces + Turborepo                                | Native workspace support, cached task graph, minimal config                         |
+| Frontend       | Next.js 15 (App Router) + Tailwind CSS                     | Required by the case; App Router gives server-side route protection                 |
+| Backend        | Fastify + Zod                                              | Fast, first-class TypeScript, schema validation that also generates types           |
+| Relational DB  | PostgreSQL + Prisma                                        | Users, documents, chunks, ingestion runs, query logs                                |
+| Vector store   | Qdrant (Docker)                                            | Named vectors, payload filtering, strong filter+search performance                  |
+| Embeddings     | `bge-base-en-v1.5` via Transformers.js, in-process         | 768-dim, ~110 MB quantized, CPU-only, no API key, keeps the project 100% TypeScript |
+| Keyword search | BM25 implemented in `packages/core` (~60 LOC)              | No black box; fully explainable. In-memory is correct at this corpus size           |
+| Fusion         | Reciprocal Rank Fusion (RRF)                               | Rank-based, needs no score normalization between two very different scoring systems |
+| Reranking      | `ms-marco-MiniLM-L-6-v2` cross-encoder via Transformers.js | ~23 MB, CPU, applied to top-20 only                                                 |
+| Generation     | Groq `llama-3.3-70b-versatile`, streaming                  | Available API key; very low latency                                                 |
+| Auth           | JWT (jose) + argon2, httpOnly cookies                      | Shared secret verified by both Next.js middleware and Fastify                       |
+| MCP            | `@modelcontextprotocol/sdk` (TypeScript)                   | Official SDK                                                                        |
 
 ### Why the embedding model runs in-process
 
@@ -144,7 +144,7 @@ Before embedding, each chunk is prefixed with its provenance:
 <chunk text>
 ```
 
-The embedding therefore encodes *which* client and *which* month, instead of generic QA
+The embedding therefore encodes _which_ client and _which_ month, instead of generic QA
 vocabulary shared by 90 sibling documents.
 
 ### Metadata extraction
@@ -222,14 +222,14 @@ Two roles: `USER` and `ADMIN`.
 
 Route protection matrix:
 
-| Route | USER | ADMIN |
-| --- | --- | --- |
-| `POST /api/auth/login` | public | public |
-| `POST /api/search`, `POST /api/chat` | ✅ | ✅ |
-| `GET /api/documents` | ❌ | ✅ |
-| `POST /api/ingest` | ❌ | ✅ |
-| `GET /api/stats` | ❌ | ✅ |
-| `GET/POST /api/users` (bonus) | ❌ | ✅ |
+| Route                                | USER   | ADMIN  |
+| ------------------------------------ | ------ | ------ |
+| `POST /api/auth/login`               | public | public |
+| `POST /api/search`, `POST /api/chat` | ✅     | ✅     |
+| `GET /api/documents`                 | ❌     | ✅     |
+| `POST /api/ingest`                   | ❌     | ✅     |
+| `GET /api/stats`                     | ❌     | ✅     |
+| `GET/POST /api/users` (bonus)        | ❌     | ✅     |
 
 ---
 
@@ -238,17 +238,19 @@ Route protection matrix:
 Exposes the same retrieval engine as a tool over stdio (and optionally HTTP).
 
 **Tool: `search_documents`**
+
 - Input: `query: string`, `limit?: number` (default 5), `docType?: string`
 - Output: passages with `documentTitle`, `sourcePath`, `score`, `text`, `status`
 
 **Tool: `answer_question`**
+
 - Input: `question: string`
 - Output: grounded answer plus citations
 
 README documents connecting from Claude Desktop / Claude Code with a copy-pasteable config
 block.
 
-*Stretch (significant bonus):* OIDC-protected HTTP transport, so only authenticated clients
+_Stretch (significant bonus):_ OIDC-protected HTTP transport, so only authenticated clients
 can call the tool. Decided at the end of Day 2 based on remaining time.
 
 ---
@@ -278,6 +280,7 @@ defined once.
 deliberately unanswerable ones.
 
 `pnpm eval` reports:
+
 - **hit rate @5** — was the expected source document retrieved?
 - **MRR** — how highly was it ranked?
 - **refusal accuracy** — did the system correctly refuse the unanswerable questions?
@@ -294,25 +297,25 @@ Each stage ends in a commit with a meaningful message.
 
 ### Day 1
 
-| # | Stage | Output |
-| --- | --- | --- |
-| 1 | Monorepo scaffold | pnpm workspaces, Turborepo, TS config, ESLint/Prettier, docker-compose (Postgres + Qdrant) |
-| 2 | Shared contracts + DB | Zod schemas, Prisma schema, migration, seed with demo users |
-| 3 | Ingestion | Chunker, metadata extraction, embedding provider, Qdrant upsert, incremental hashing, CLI |
-| 4 | Retrieval | BM25, dense search, RRF, reranker, confidence gate |
-| 5 | RAG + API | Grounded prompt, Groq streaming, Fastify routes, auth middleware, error handling |
+| #   | Stage                 | Output                                                                                     |
+| --- | --------------------- | ------------------------------------------------------------------------------------------ |
+| 1   | Monorepo scaffold     | pnpm workspaces, Turborepo, TS config, ESLint/Prettier, docker-compose (Postgres + Qdrant) |
+| 2   | Shared contracts + DB | Zod schemas, Prisma schema, migration, seed with demo users                                |
+| 3   | Ingestion             | Chunker, metadata extraction, embedding provider, Qdrant upsert, incremental hashing, CLI  |
+| 4   | Retrieval             | BM25, dense search, RRF, reranker, confidence gate                                         |
+| 5   | RAG + API             | Grounded prompt, Groq streaming, Fastify routes, auth middleware, error handling           |
 
 ### Day 2
 
-| # | Stage | Output |
-| --- | --- | --- |
-| 6 | Auth end-to-end | Login page, JWT cookies, Next.js middleware, role guards |
-| 7 | Chat page | Streaming UI, citations, passage panel, responsive |
-| 8 | Dashboard | Stats, document table, ingestion trigger + history, query log |
-| 9 | MCP server | `search_documents` + `answer_question`, connection docs |
-| 10 | Eval harness | Question set, metrics, ablation, results table |
-| 11 | Docs + polish | README, AI_USAGE.md, `.env.example`, error states, mobile pass |
-| 12 | Stretch | MCP OIDC, file watcher, or deployment — whichever time allows |
+| #   | Stage           | Output                                                         |
+| --- | --------------- | -------------------------------------------------------------- |
+| 6   | Auth end-to-end | Login page, JWT cookies, Next.js middleware, role guards       |
+| 7   | Chat page       | Streaming UI, citations, passage panel, responsive             |
+| 8   | Dashboard       | Stats, document table, ingestion trigger + history, query log  |
+| 9   | MCP server      | `search_documents` + `answer_question`, connection docs        |
+| 10  | Eval harness    | Question set, metrics, ablation, results table                 |
+| 11  | Docs + polish   | README, AI_USAGE.md, `.env.example`, error states, mobile pass |
+| 12  | Stretch         | MCP OIDC, file watcher, or deployment — whichever time allows  |
 
 ---
 

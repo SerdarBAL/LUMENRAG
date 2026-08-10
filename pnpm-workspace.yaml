@@ -1,0 +1,20 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm blocks package install scripts by default, because a postinstall script is an
+# easy place to hide malicious code. These two are explicitly allowed:
+#   esbuild - the bundler behind tsx and tsup; its script fetches the native binary
+#   sharp   - image processing used by Next.js; its script links the native binary
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+# A catalog defines a dependency version once for the whole monorepo. Packages then
+# write "typescript": "catalog:" instead of repeating a version number, so every
+# workspace is guaranteed to be on the same version and upgrades happen in one place.
+catalog:
+  "@types/node": ^24.3.0
+  tsx: ^4.20.0
+  typescript: ^5.9.0
+  zod: ^4.1.0

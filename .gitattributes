@@ -1,0 +1,6 @@
+# Store everything with LF line endings in the repository, regardless of the OS the
+# committer is on. Without this, files committed from Windows land with CRLF and produce
+# noisy whole-file diffs when anyone on macOS or Linux touches them.
+* text=auto eol=lf
+
+pnpm-lock.yaml linguist-generated=true

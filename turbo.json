@@ -1,0 +1,38 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "stream",
+  "globalEnv": [
+    "NODE_ENV",
+    "DATABASE_URL",
+    "QDRANT_URL",
+    "QDRANT_COLLECTION",
+    "GROQ_API_KEY",
+    "GROQ_MODEL",
+    "JWT_SECRET",
+    "EMBEDDING_PROVIDER",
+    "EMBEDDING_MODEL",
+    "RERANKER_MODEL",
+    "CORPUS_PATH",
+    "API_PORT",
+    "NEXT_PUBLIC_API_URL"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "test": {
+      "dependsOn": ["^build"]
+    }
+  }
+}

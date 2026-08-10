@@ -1,0 +1,27 @@
+{
+  "name": "@lumen/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsup src/main.ts --format esm --target node22 --clean",
+    "start": "node dist/main.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.0.0",
+    "@lumen/core": "workspace:*",
+    "@lumen/db": "workspace:*",
+    "@lumen/shared": "workspace:*",
+    "fastify": "^5.6.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsup": "^8.5.0",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

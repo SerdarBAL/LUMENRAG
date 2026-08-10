@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/**
+ * Design tokens. Tailwind v4 reads this @theme block and generates utility classes from
+ * it, so `bg-surface` or `text-muted` below are real classes backed by these values.
+ * Defining them here keeps colour decisions in one place instead of scattered hex codes.
+ */
+@theme {
+  --color-canvas: oklch(99% 0.003 260);
+  --color-surface: oklch(100% 0 0);
+  --color-border: oklch(91% 0.006 260);
+  --color-ink: oklch(23% 0.015 260);
+  --color-muted: oklch(52% 0.012 260);
+  --color-accent: oklch(56% 0.16 258);
+  --color-accent-ink: oklch(99% 0.005 260);
+}
+
+@media (prefers-color-scheme: dark) {
+  @theme {
+    --color-canvas: oklch(19% 0.012 260);
+    --color-surface: oklch(23% 0.014 260);
+    --color-border: oklch(31% 0.016 260);
+    --color-ink: oklch(95% 0.006 260);
+    --color-muted: oklch(70% 0.012 260);
+    --color-accent: oklch(70% 0.14 258);
+    --color-accent-ink: oklch(19% 0.012 260);
+  }
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}

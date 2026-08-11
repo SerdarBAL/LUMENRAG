@@ -36,11 +36,13 @@ These were my calls, not the model's. In several cases I overrode its first sugg
   corpus (~100 KB, ~300 chunks). The answer was that no GPU is needed at all, and the model
   now runs in-process on CPU. That also satisfies the case's "entire project in TypeScript"
   requirement more honestly than a Python sidecar would have.
-Where it was the other way round, and the AI changed my mind: I expected to reuse the
-fixed-size chunking I have used on larger corpora. After it read the corpus and pointed out
-that these documents are 500–1000 bytes — already smaller than a typical chunk — I agreed
-to structure-aware splitting that leaves small documents whole instead. Proposing it was
-the AI's; accepting the reasoning was mine.
+
+### Where it changed my mind
+
+I expected to reuse the fixed-size chunking I have used on larger corpora. After the
+assistant read the corpus and pointed out that these documents are 500–1000 bytes — already
+smaller than a typical chunk — I agreed to structure-aware splitting that leaves small
+documents whole instead. Proposing it was the AI's; accepting the reasoning was mine.
 
 ---
 
@@ -130,7 +132,44 @@ which is IPv4 only. `Invoke-WebRequest` does not fall back between the two.
 reported a problem that did not exist. Had it been trusted, the next step would have been
 "fixing" a server that was working correctly.
 
-### 6. Commit message formatting
+### 6. A Qdrant method that no longer exists
+
+**What happened.** The vector search was written against `client.search(...)`, which is the
+API I remember and which the assistant produced from memory. Recent Qdrant clients replaced
+it with a unified `query` method covering search, hybrid and multi-stage queries.
+
+**Symptom.** `error TS2339: Property 'search' does not exist on type 'QdrantClient'`.
+
+**Fix.** Rather than guess a second time, we read the installed client's type definitions in
+`node_modules` and wrote the call against the real signature.
+
+**Caught by.** Typecheck. This is the general shape of the problem with AI and fast-moving
+libraries: the code is plausible and would have been correct a few versions ago.
+
+### 7. A dependency range that silently outran the server
+
+**What happened.** The Qdrant client was declared as `^1.15.0`, which resolved to 1.19.0,
+while docker-compose runs Qdrant 1.15.1. The client warned that the versions are
+incompatible.
+
+**Fix.** Pinned to `~1.15.0` so the client tracks the server version we actually run.
+
+**Caught by.** A warning printed during the first ingestion run — easy to scroll past, which
+is precisely why the run output is read rather than skimmed.
+
+### 8. A relative path that meant different things in different packages
+
+**What happened.** `CORPUS_PATH="./corpus"` was resolved against the current working
+directory. The ingestion CLI runs inside `packages/core`, so it looked for
+`packages/core/corpus` and failed.
+
+**Fix.** A helper that walks up the tree to find `pnpm-workspace.yaml` and anchors relative
+paths to the repository root, so one setting behaves identically no matter which package a
+command is launched from.
+
+**Caught by.** Running the ingestion for the first time.
+
+### 9. Commit message formatting
 
 **What happened.** The AI-suggested commit body was pasted without a blank line between
 the subject and the body, so Git treated all six lines as one subject.

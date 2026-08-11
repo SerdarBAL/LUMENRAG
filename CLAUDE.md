@@ -159,6 +159,13 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
   `127.0.0.1`.
 - **pnpm 11 blocks install scripts by default.** Approved packages are listed under
   `allowBuilds` in `pnpm-workspace.yaml` with a comment explaining each.
+- **Relative paths must be anchored to the repository root.** Use
+  `resolveFromWorkspaceRoot` from `packages/core/src/paths.ts`; a bare `./corpus` resolves
+  against whichever package the command was launched from.
+- **The Qdrant client version must track the server in docker-compose.** It is pinned with
+  `~` for that reason; a caret range drifted to a client that refused to talk to the server.
+- **Qdrant's client uses `query`, not `search`.** The older method is gone. When an API
+  looks unfamiliar, read the type definitions in `node_modules` rather than guessing.
 - **Generated files must be excluded from lint.** `next-env.d.ts` and
   `packages/db/generated/` are ignored by ESLint and Prettier.
 - The repository lives inside a OneDrive folder. If file watching or installs behave
@@ -172,8 +179,8 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
 | --- | ------------------------------------------- | ----- |
 | 1   | Monorepo scaffold                           | done  |
 | 2   | Shared contracts + database                 | done  |
-| 3   | Ingestion pipeline                          | next  |
-| 4   | Retrieval: BM25, dense, fusion, reranking   | todo  |
+| 3   | Ingestion pipeline                          | done  |
+| 4   | Retrieval: BM25, dense, fusion, reranking   | next  |
 | 5   | RAG + API routes                            | todo  |
 | 6   | Auth end to end                             | todo  |
 | 7   | Chat page                                   | todo  |

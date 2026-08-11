@@ -1,12 +1,30 @@
 /**
  * The retrieval engine.
  *
- * This package holds every piece of RAG logic: chunking, embedding, keyword search,
- * fusion, reranking and answer generation. The API server, the MCP server and the
- * ingestion CLI all import from here, so there is exactly one implementation of
- * "search the corpus" in the system rather than three that drift apart.
- *
- * Filled in during stage 3 (ingestion) and stage 4 (retrieval).
+ * Every piece of RAG logic lives here: chunking, embedding, keyword search, fusion,
+ * reranking and answer generation. The API server, the MCP server and the ingestion CLI
+ * all import from this package, so there is exactly one implementation of "search the
+ * corpus" rather than three that drift apart.
  */
 
-export const CORE_PACKAGE = "@lumen/core" as const;
+export { EMBEDDING_DIMENSIONS, getConfig, type CoreConfig } from "./config";
+
+export { readCorpus, type CorpusFile } from "./corpus/reader";
+export { extractMetadata, type DocumentMetadata } from "./corpus/metadata";
+export { chunkDocument, type Chunk } from "./chunking/chunker";
+
+export { getEmbeddingProvider, LocalEmbeddingProvider, type EmbeddingProvider } from "./embedding";
+
+export {
+  countPoints,
+  deletePointsByDocument,
+  ensureCollection,
+  getQdrantClient,
+  searchVectors,
+  upsertPoints,
+  type ChunkPayload,
+  type VectorPoint,
+  type VectorSearchHit,
+} from "./vector/qdrant";
+
+export { runIngestion, type IngestionOptions, type IngestionSummary } from "./ingest/pipeline";

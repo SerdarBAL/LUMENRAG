@@ -17,6 +17,7 @@
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
     "infra:reset": "docker compose down -v && docker compose up -d",
+    "ingest": "pnpm --filter @lumen/core ingest",
     "db:migrate": "pnpm --filter @lumen/db migrate:deploy",
     "db:seed": "pnpm --filter @lumen/db seed",
     "db:studio": "pnpm --filter @lumen/db studio"

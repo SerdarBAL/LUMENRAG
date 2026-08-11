@@ -76,6 +76,26 @@ The chat stream emits `sources` first (retrieval has already finished), then `to
 events, then `done` with the citations. Errors after the stream opens travel in-band as an
 `error` event, because the 200 status line has long since been sent.
 
+### How auth fits together
+
+The API signs a JWT with `jose` and stores it in an httpOnly cookie. Next verifies that
+same token with the same secret in `middleware.ts`, so route protection is decided on the
+server before a protected page renders — no flash of content, and no round trip to the API
+to ask who is signed in. The cookie is set by the API on port 4000 and read by Next on port
+3000, which works because cookies are scoped to a host and ignore the port.
+
+There are three layers, and each one assumes the others might be missing:
+
+1. **Middleware** redirects: no session → `/login?next=…`; non-admin on `/dashboard` →
+   `/chat?denied=dashboard`; signed-in user on `/login` → their home page.
+2. **The page itself** calls `requireSession()` or `requireAdmin()`. Protection that lives
+   only in a matcher pattern is one careless edit away from being gone.
+3. **The API** re-checks the role on every admin route, because anyone can call it directly
+   without ever loading the web app. This is the only layer that is actually a security
+   boundary; the other two are user experience.
+
+A forged token fails at every one of them: the signature is verified, never merely decoded.
+
 ---
 
 ## 3. Commands
@@ -203,6 +223,13 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
   `~` for that reason; a caret range drifted to a client that refused to talk to the server.
 - **Qdrant's client uses `query`, not `search`.** The older method is gone. When an API
   looks unfamiliar, read the type definitions in `node_modules` rather than guessing.
+- **Cookies ignore ports, so use `localhost` everywhere.** The session cookie is set by the
+  API on port 4000 and read by Next on port 3000, which works because cookies are scoped to
+  a host, not a host and port. Mixing `127.0.0.1` for one server and `localhost` for the
+  other makes them two different hosts, and the session silently disappears.
+- **The Next dev server does not read the repository-root `.env`.** It only looks inside
+  `apps/web`. All three apps therefore start through `dotenv -e ../../.env`, so one file
+  configures the whole system.
 - **`pnpm search` is a built-in pnpm command.** A workspace script by that name is shadowed
   and never runs — pnpm queries the npm registry instead. The retrieval CLI is therefore
   called `retrieve`.
@@ -222,8 +249,8 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
 | 3   | Ingestion pipeline                          | done  |
 | 4   | Retrieval: BM25, dense, fusion, reranking   | done  |
 | 5   | RAG + API routes                            | done  |
-| 6   | Auth end to end                             | next  |
-| 7   | Chat page                                   | todo  |
+| 6   | Auth end to end                             | done  |
+| 7   | Chat page                                   | next  |
 | 8   | Dashboard                                   | todo  |
 | 9   | MCP server                                  | todo  |
 | 10  | Evaluation harness                          | todo  |

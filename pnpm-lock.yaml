@@ -130,6 +130,9 @@ importers:
       '@lumen/shared':
         specifier: workspace:*
         version: link:../../packages/shared
+      jose:
+        specifier: ^6.2.8
+        version: 6.2.8
       next:
         specifier: ^15.5.0
         version: 15.5.23(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -155,6 +158,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.1.0
         version: 19.2.4(@types/react@19.2.18)
+      dotenv-cli:
+        specifier: ^10.0.0
+        version: 10.0.0
       tailwindcss:
         specifier: ^4.1.0
         version: 4.3.3

@@ -43,3 +43,4 @@ Thumbs.db
 
 # local data volumes
 .docker-data/
+.gstack/

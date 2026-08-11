@@ -13,6 +13,12 @@
   --color-muted: oklch(52% 0.012 260);
   --color-accent: oklch(56% 0.16 258);
   --color-accent-ink: oklch(99% 0.005 260);
+
+  /* Status colours. Chosen at similar lightness so no one of them shouts over the others,
+     and always paired with text or an icon rather than carrying meaning by hue alone. */
+  --color-danger: oklch(55% 0.19 25);
+  --color-success: oklch(55% 0.13 155);
+  --color-warning: oklch(65% 0.14 75);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,6 +30,11 @@
     --color-muted: oklch(70% 0.012 260);
     --color-accent: oklch(70% 0.14 258);
     --color-accent-ink: oklch(19% 0.012 260);
+
+    /* Lifted for dark backgrounds: the light-mode values fail contrast against them. */
+    --color-danger: oklch(70% 0.17 25);
+    --color-success: oklch(72% 0.14 155);
+    --color-warning: oklch(78% 0.13 75);
   }
 }
 

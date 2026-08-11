@@ -386,3 +386,99 @@ handing four irrelevant passages to the model, or that an admin lands on the wro
 For a system whose entire purpose is not stating things it cannot support, that gap is the
 part worth being deliberate about — which is why the evaluation harness in stage 10 is
 scope I would defend over almost anything else on the list.
+
+---
+
+## Stage 7: the chat page, and a prompt fix that got worse before it got better
+
+### 19. `pnpm build` produced an API that could not start
+
+**What happened.** The build had been green for six stages. When I finally ran the artifact
+it produced, it died immediately:
+`ERR_MODULE_NOT_FOUND: Cannot find module '…/packages/shared/src/admin'`.
+
+**Cause.** `tsup` treats dependencies as external, including workspace packages. Those ship
+raw TypeScript by design — that is what removes the "build the library before you can run
+the app" step — so the bundle started with `import { db } from "@lumen/db"`, Node followed
+it to a `.ts` file with extensionless imports, and gave up.
+
+**The fix that failed.** Telling the bundler to inline `@lumen/*` produced a different
+crash: `Error: Dynamic require of "fs" is not supported`. Bundling `@lumen/db` drags
+Prisma's CommonJS runtime into an ESM bundle, and Prisma also locates its native query
+engine relative to its own file on disk, so that path was going to end badly even if the
+requires had worked.
+
+**The fix that worked.** The API runs from source with `tsx` in production, exactly as it
+does in development. The monorepo deliberately ships raw TypeScript, so the runtime that
+understands raw TypeScript is the honest choice. `tsup` was removed from the API entirely.
+
+**Caught by.** Running the built artifact for the first time. Six `pnpm build` runs had
+reported success without anyone executing the output — a build that only proves compilation
+is not proof the thing starts.
+
+### 20. A prompt rule that fixed one question and broke four others
+
+**What happened.** Sample question 2 expects the answer to say that `sdk-notes-v2.md` is
+deprecated. It did so on some runs and not others, so I made the instruction unconditional:
+whenever a DEPRECATED source appears, say so.
+
+**Result.** The target question went to 5 out of 5. Every other question got worse:
+
+> …source [1] is the current guidance, and there are no deprecated sources provided.
+
+> Note that source [2] provides additional information on asset naming conventions, but the
+> reason for the separate audio pass is explained in [1].
+
+The model had started reporting its compliance and narrating its source selection — both of
+which rule 8 of the same prompt already forbids. An unconditional duty produced announcements
+about the absence of the condition.
+
+**Fix.** Make the rule conditional and forbid the negative case explicitly: if no deprecated
+source applies, do not raise deprecation at all — never state that a document is current or
+that nothing is deprecated. Rule 8 was tightened to ban commentary about the sources.
+
+**Caught by.** Running four unrelated questions after the change rather than only re-running
+the one I was fixing. Checking the target question alone would have shown a clean 5 out of 5
+and hidden the regression completely.
+
+### 21. My control questions were the wrong controls
+
+**What happened.** After the fix above I declared it verified: target 5/5, four controls
+clean. Then I asked the app "who is lumen" and got:
+
+> Note that source 4 is DEPRECATED and has been replaced by "Lumen SDK v3" [2], but this
+> does not affect the answer to the question of who Lumen is, which is found in [1].
+
+**Cause.** The rule fired whenever a deprecated document appeared anywhere in the retrieved
+set. "who is lumen" matches `sdk-notes-v2.md` on the word Lumen, so the document was
+retrieved (rank 4, score 0.41) despite having nothing to do with the question. My four
+control questions never retrieved it at all, so none of them could have exposed this. I had
+tested that the rule stayed quiet when it was never triggered, which proves nothing.
+
+**Fix.** The condition is now subject relevance, not mere presence: a deprecated source
+counts only when it covers the same subject as the answer. I considered a score threshold
+instead and rejected it — 0.599 on the target question against 0.413 here is a narrow gap,
+and a cutoff tuned on two examples is a guess dressed as a rule.
+
+**Verified.** Target question 5 out of 5 mentions the deprecation; "who is lumen" 4 out of 4
+does not; five further controls clean.
+
+**Why it is in this log.** This is the failure the whole document is about. The AI wrote the
+bad rule, but I wrote the test that passed it. The discriminating case — a deprecated
+document retrieved but off-topic — is one I only found by using the application like a
+person rather than like a test suite.
+
+### 22. Two layout faults a screenshot found and the compiler could not
+
+**What happened.** The chat page typechecked, linted, built, and streamed correctly. Two
+things were still wrong, both visible the moment I looked at it:
+
+- Five full source passages beside a three-paragraph answer made the page about 2000 pixels
+  tall and buried the answer they exist to support. Passages now clamp to four lines and
+  expand on demand; the page came down to 1341 pixels.
+- Asking a question from an existing thread appended the new turn below the fold, so
+  submitting appeared to do nothing. It now scrolls to the new question — on submit only,
+  since scrolling on every token would fight anyone reading a source card mid-answer.
+
+**Caught by.** Screenshots. Neither is an error in any strict sense; both simply looked
+wrong, and nothing in the toolchain has an opinion about that.

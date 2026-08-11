@@ -6,3 +6,7 @@ pnpm-lock.yaml
 packages/db/generated
 packages/db/prisma/migrations
 corpus
+
+# Supplied with the case study. Reformatting someone else's brief is not our call, and a
+# whitespace diff on it is noise in a repository they are going to read.
+sample_questions.md

@@ -50,7 +50,10 @@ export function TurnView({ turn }: { turn: Turn }): React.JSX.Element {
   }
 
   return (
-    <article id={`turn-${turn.id}`} className="border-border scroll-mt-16 border-t py-6 first:border-t-0">
+    <article
+      id={`turn-${turn.id}`}
+      className="border-border scroll-mt-16 border-t py-6 first:border-t-0"
+    >
       <h2 className="text-base font-medium text-balance">{turn.question}</h2>
 
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8">

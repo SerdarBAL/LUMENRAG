@@ -275,8 +275,8 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
 | 5   | RAG + API routes                            | done  |
 | 6   | Auth end to end                             | done  |
 | 7   | Chat page                                   | done  |
-| 8   | Dashboard                                   | next  |
-| 9   | MCP server                                  | todo  |
+| 8   | Dashboard                                   | done  |
+| 9   | MCP server                                  | next  |
 | 10  | Evaluation harness                          | todo  |
 | 11  | README, AI usage log, polish                | todo  |
 | 12  | Stretch: MCP over OIDC, watcher, deployment | todo  |

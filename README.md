@@ -45,6 +45,14 @@ Use `localhost` rather than `127.0.0.1` in the browser: the session cookie is se
 on port 4000 and read by the web app on port 3000, which works because cookies are scoped to
 a host name and ignore the port.
 
+> **Run it locally rather than in Codespaces or a similar remote workspace.** Those give
+> each forwarded port its own hostname — `…-3000.app.github.dev` and `…-4000.app.github.dev`
+> — and a cookie set on one hostname is never sent to the other, so sign-in appears to
+> succeed and then bounces straight back to the login page. Two ports on one host is the
+> arrangement this depends on. Putting both behind a single origin (proxying `/api` through
+> Next, or serving them from one domain) is the fix if it ever needs to run split-host, and
+> is what the deployment notes below assume.
+
 ### Demo credentials
 
 Created by `pnpm db:seed`, which is safe to re-run — it upserts, so it resets these two
@@ -379,8 +387,14 @@ cannot hold an HTTP connection open.
 
 **Configuration.** Every variable in `.env.example` supplied as a secret. `JWT_SECRET` must
 be identical for the API and the web app, `WEB_ORIGIN` must be the real origin for CORS, and
-`NODE_ENV=production` turns on the `Secure` flag for the session cookie. The two would need
-to share a parent domain so the cookie reaches both.
+`NODE_ENV=production` turns on the `Secure` flag for the session cookie.
+
+**The one thing that has to be got right.** The session cookie is host-scoped, so the API
+and the web app must be reachable under one hostname — either behind a single origin with
+`/api` proxied to the backend, or on two subdomains of a shared parent with the cookie
+domain widened to match. Deploying them to two unrelated hostnames looks fine until the
+first sign-in, which succeeds and then loops back to the login page. It is the same
+constraint that makes this a local-first setup rather than a Codespaces one.
 
 ---
 

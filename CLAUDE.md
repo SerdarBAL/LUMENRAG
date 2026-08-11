@@ -118,7 +118,9 @@ client that has its own capable model usually wants the first.
   otherwise invite the client model to fill the gap from memory, which is the exact failure
   this project exists to prevent.
 
-Connect from Claude Desktop or Claude Code with:
+It is deliberately absent from `pnpm dev`. A stdio server is spawned per client rather than
+run as a standing service, and under Turborepo it only sat there holding a database
+connection. Connect from Claude Desktop or Claude Code with:
 
 ```json
 {
@@ -195,6 +197,7 @@ pnpm eval               # measure retrieval, refusal and the ablation (add --ans
 pnpm dev                # run all apps
 pnpm build              # build all apps
 pnpm typecheck          # tsc --noEmit everywhere
+pnpm test               # unit tests (BM25, chunker, fusion, citation parsing)
 pnpm lint               # eslint everywhere
 pnpm format             # prettier --write
 pnpm infra:reset        # destroy volumes and start clean
@@ -348,7 +351,7 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
 | 8   | Dashboard                                   | done  |
 | 9   | MCP server                                  | done  |
 | 10  | Evaluation harness                          | done  |
-| 11  | README, AI usage log, polish                | next  |
+| 11  | README, AI usage log, polish                | done  |
 | 12  | Stretch: MCP over OIDC, watcher, deployment | todo  |
 
 Keep this table current — it is the fastest way to see where the work stands.

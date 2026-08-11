@@ -12,7 +12,8 @@
     "ingest": "dotenv -e ../../.env -- tsx src/cli/ingest.ts",
     "retrieve": "dotenv -e ../../.env -- tsx src/cli/search.ts",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "@huggingface/transformers": "^3.7.0",

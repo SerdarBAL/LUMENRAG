@@ -36,8 +36,15 @@ function getSecret(): Uint8Array {
 export async function verifySessionToken(token: string | undefined): Promise<Session | null> {
   if (!token) return null;
 
+  // Read the secret before the try, so a missing one fails loudly. Inside it, the throw
+  // would be caught below and reported as "not signed in" — and a misconfigured server
+  // would present as an infinite login loop: the API sets a valid cookie, the middleware
+  // decides nobody is signed in, and the user is bounced back to /login forever with no
+  // error anywhere to explain it.
+  const secret = getSecret();
+
   try {
-    const { payload } = await jwtVerify(token, getSecret());
+    const { payload } = await jwtVerify(token, secret);
 
     const id = payload.sub;
     const email = payload.email;

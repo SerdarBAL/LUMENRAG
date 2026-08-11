@@ -22,7 +22,8 @@
     "eval": "pnpm --filter @lumen/eval eval",
     "db:migrate": "pnpm --filter @lumen/db migrate:deploy",
     "db:seed": "pnpm --filter @lumen/db seed",
-    "db:studio": "pnpm --filter @lumen/db studio"
+    "db:studio": "pnpm --filter @lumen/db studio",
+    "test": "turbo run test"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",

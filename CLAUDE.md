@@ -132,6 +132,34 @@ Connect from Claude Desktop or Claude Code with:
 }
 ```
 
+### What the evaluation measures
+
+`eval/questions.json` holds 21 questions: the 5 supplied with the case, 11 written in the
+same style, and 5 the corpus cannot answer. `pnpm eval` scores retrieval with
+`includeBelowThreshold`, so the ranked list is measured in full, and scores the confidence
+gate separately — mixing them would let a change that refuses more often look like a change
+that retrieves better.
+
+| strategy | hit@5 | hit@1 | MRR   | median latency |
+| -------- | ----- | ----- | ----- | -------------- |
+| dense    | 87.5% | 56.3% | 0.693 | 94 ms          |
+| hybrid   | 93.8% | 81.3% | 0.859 | 80 ms          |
+| reranked | 100%  | 87.5% | 0.927 | 610 ms         |
+
+Refusal is 5/5 with 0 false refusals on all three. With `--answers`: 16/16 answered, none
+without a citation, and the deprecation caveat present where required.
+
+The ablation is the point. **BM25 barely changes hit@5 but moves hit@1 from 56% to 81%** —
+fusion does not find more documents, it puts the right one first, which is what matters when
+the model reads the top of the context. **Reranking is what closes hit@5 to 100%**, and it
+costs 80 ms → 610 ms. That is the trade being made, stated as a number rather than a belief.
+
+Delivery-report questions name a client and a period deliberately. Every QA finding in those
+reports is boilerplate shared by twenty to forty others — "Cta contrast fell below 4.5:1"
+appears in thirty-two files — so a question about the finding alone has dozens of correct
+answers and measures nothing. The first draft of the set contained exactly that mistake, and
+the harness reported a failure that turned out to be the question's fault, not the system's.
+
 ### How auth fits together
 
 The API signs a JWT with `jose` and stores it in an httpOnly cookie. Next verifies that
@@ -163,6 +191,7 @@ pnpm db:migrate         # apply migrations (non-interactive)
 pnpm db:seed            # create the two demo accounts
 pnpm ingest             # index the corpus (add --force to re-embed everything)
 pnpm retrieve "..."     # run one query through the retrieval pipeline and show why
+pnpm eval               # measure retrieval, refusal and the ablation (add --answers, --json)
 pnpm dev                # run all apps
 pnpm build              # build all apps
 pnpm typecheck          # tsc --noEmit everywhere
@@ -318,8 +347,8 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
 | 7   | Chat page                                   | done  |
 | 8   | Dashboard                                   | done  |
 | 9   | MCP server                                  | done  |
-| 10  | Evaluation harness                          | next  |
-| 11  | README, AI usage log, polish                | todo  |
+| 10  | Evaluation harness                          | done  |
+| 11  | README, AI usage log, polish                | next  |
 | 12  | Stretch: MCP over OIDC, watcher, deployment | todo  |
 
 Keep this table current — it is the fastest way to see where the work stands.

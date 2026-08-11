@@ -1,0 +1,22 @@
+{
+  "name": "@lumen/eval",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "eval": "dotenv -e ../.env -- tsx src/run.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@lumen/core": "workspace:*",
+    "@lumen/db": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "dotenv-cli": "^10.0.0",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

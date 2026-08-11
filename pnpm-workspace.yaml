@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+  - "eval"
 
 # pnpm blocks package install scripts by default, because a postinstall script is an
 # easy place to hide malicious code. These are explicitly allowed:

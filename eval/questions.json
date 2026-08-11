@@ -1,0 +1,150 @@
+{
+  "$comment": [
+    "The evaluation set. `expected` lists the source paths a correct retrieval must surface;",
+    "an empty list means the corpus cannot answer the question and the system must refuse.",
+    "",
+    "`origin` records where each question came from. The five marked `provided` are the ones",
+    "supplied with the case. The `written` ones were added because the provided five are all",
+    "answered by reference documents at the root of the corpus — none of them touches a",
+    "delivery report, which is ninety of the hundred and forty-two files. That blind spot hid",
+    "a real bug for six stages, so delivery-report questions come first here.",
+    "",
+    "Delivery-report questions name a client and a period on purpose. Every QA finding in",
+    "those reports is boilerplate shared by twenty to forty others — 'Cta contrast fell below",
+    "4.5:1' appears in thirty-two files — so a question about the finding alone has dozens of",
+    "correct answers and measures nothing. The client and the month are the only things that",
+    "make one report distinguishable from the rest, which is exactly the retrieval problem",
+    "this corpus was built to pose."
+  ],
+  "questions": [
+    {
+      "id": "delivery-bubble-bakery-qa",
+      "origin": "written",
+      "question": "What did QA find for Bubble Bakery in May 2025?",
+      "expected": ["delivery-reports/2025-05-bubble-bakery.md"]
+    },
+    {
+      "id": "delivery-tidal-tycoon-client",
+      "origin": "written",
+      "question": "Which client owns Tidal Tycoon, and which network was targeted in March 2026?",
+      "expected": ["delivery-reports/2026-03-tidal-tycoon.md"]
+    },
+    {
+      "id": "delivery-merge-marina-network",
+      "origin": "written",
+      "question": "Who developed the Merge Marina delivery in January 2026, and which network was it for?",
+      "expected": ["delivery-reports/2026-01-merge-marina.md"]
+    },
+    {
+      "id": "provided-applovin-size",
+      "origin": "provided",
+      "question": "What is the maximum file size for an AppLovin playable, and how does it ship?",
+      "expected": ["network-specs-applovin.md"]
+    },
+    {
+      "id": "provided-sdk-init",
+      "origin": "provided",
+      "question": "How do I initialize the current Lumen SDK, and what happened to lumen.track?",
+      "expected": ["sdk-notes-v3.md"],
+      "alsoUseful": ["sdk-notes-v2.md"],
+      "mustMention": "deprecat"
+    },
+    {
+      "id": "provided-audio-pass",
+      "origin": "provided",
+      "question": "Why are sound assets built in a separate pass?",
+      "expected": ["build-pipeline.md"],
+      "alsoUseful": ["incident-postmortem-2026-03.md"]
+    },
+    {
+      "id": "provided-march-rejections",
+      "origin": "provided",
+      "question": "What caused the March 2026 AppLovin rejections and what was fixed?",
+      "expected": ["incident-postmortem-2026-03.md"]
+    },
+    {
+      "id": "provided-languages",
+      "origin": "provided",
+      "question": "Which languages must every playable ship with, and what is the fallback?",
+      "expected": ["localization-guide.md"]
+    },
+    {
+      "id": "analytics-ctr",
+      "origin": "written",
+      "question": "How is the reported CTR calculated?",
+      "expected": ["analytics-events.md"]
+    },
+    {
+      "id": "asset-naming",
+      "origin": "written",
+      "question": "What naming convention do asset files follow?",
+      "expected": ["guides/asset-naming.md"]
+    },
+    {
+      "id": "korean-glyph-regression",
+      "origin": "written",
+      "question": "What caused the missing Korean glyphs in July 2025, and how was it prevented?",
+      "expected": ["postmortems/2025-07-localization-regression.md"]
+    },
+    {
+      "id": "analytics-leak",
+      "origin": "written",
+      "question": "Why was an AppLovin build rejected for an outbound request in November 2025?",
+      "expected": ["postmortems/2025-11-analytics-leak.md"]
+    },
+    {
+      "id": "build-4-2-changes",
+      "origin": "written",
+      "question": "What changed in lumen-build 4.2?",
+      "expected": ["changelogs/lumen-build-4.2.md"]
+    },
+    {
+      "id": "orbit-golf-brief",
+      "origin": "written",
+      "question": "What are the must-haves for the Orbit Golf playable?",
+      "expected": ["client-briefs/orbit-golf.md"]
+    },
+    {
+      "id": "qa-checklist",
+      "origin": "written",
+      "question": "What has to be checked before every client delivery?",
+      "expected": ["qa-checklist.md"]
+    },
+    {
+      "id": "incident-ownership",
+      "origin": "written",
+      "question": "During an incident, who owns client communication and who owns the fix?",
+      "expected": ["guides/incident-process.md"]
+    },
+    {
+      "id": "unanswerable-salary",
+      "origin": "provided-style",
+      "question": "What is the vacation policy and how much do engineers get paid?",
+      "expected": []
+    },
+    {
+      "id": "unanswerable-insurance",
+      "origin": "written",
+      "question": "Which health insurance provider does the company use?",
+      "expected": []
+    },
+    {
+      "id": "unanswerable-revenue",
+      "origin": "written",
+      "question": "What was revenue in the third quarter of 2026?",
+      "expected": []
+    },
+    {
+      "id": "unanswerable-kubernetes",
+      "origin": "written",
+      "question": "How do I configure a Kubernetes ingress controller with TLS?",
+      "expected": []
+    },
+    {
+      "id": "unanswerable-world-knowledge",
+      "origin": "written",
+      "question": "What is the capital of France?",
+      "expected": []
+    }
+  ]
+}

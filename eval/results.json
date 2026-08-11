@@ -1,0 +1,1244 @@
+{
+  "generatedAt": "2026-08-11T19:24:53.141Z",
+  "topK": 5,
+  "strategies": {
+    "dense": [
+      {
+        "id": "delivery-bubble-bakery-qa",
+        "question": "What did QA find for Bubble Bakery in May 2025?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2025-12-bubble-bakery.md",
+          "delivery-reports/2025-05-bubble-bakery.md",
+          "delivery-reports/2025-10-bubble-bakery.md",
+          "delivery-reports/2025-09-bubble-bakery.md",
+          "delivery-reports/2026-05-bubble-bakery.md"
+        ],
+        "hit": true,
+        "hitAtOne": false,
+        "reciprocalRank": 0.5,
+        "confident": true,
+        "topScore": 0.7405051,
+        "latencyMs": 790
+      },
+      {
+        "id": "delivery-tidal-tycoon-client",
+        "question": "Which client owns Tidal Tycoon, and which network was targeted in March 2026?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2026-06-tidal-tycoon.md",
+          "delivery-reports/2026-05-tidal-tycoon.md",
+          "delivery-reports/2026-03-tidal-tycoon.md",
+          "delivery-reports/2025-06-tidal-tycoon.md",
+          "delivery-reports/2026-02-tidal-tycoon.md"
+        ],
+        "hit": true,
+        "hitAtOne": false,
+        "reciprocalRank": 0.3333333333333333,
+        "confident": true,
+        "topScore": 0.68899184,
+        "latencyMs": 112
+      },
+      {
+        "id": "delivery-merge-marina-network",
+        "question": "Who developed the Merge Marina delivery in January 2026, and which network was it for?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2026-06-merge-marina.md",
+          "delivery-reports/2025-09-merge-marina.md",
+          "delivery-reports/2025-05-merge-marina.md",
+          "delivery-reports/2026-02-merge-marina.md",
+          "delivery-reports/2026-05-merge-marina.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": true,
+        "topScore": 0.7333552,
+        "latencyMs": 62
+      },
+      {
+        "id": "provided-applovin-size",
+        "question": "What is the maximum file size for an AppLovin playable, and how does it ship?",
+        "answerable": true,
+        "retrieved": [
+          "network-specs-applovin.md",
+          "incident-postmortem-2026-03.md",
+          "network-specs-unity-meta.md",
+          "delivery-reports/2026-03-tidal-tycoon.md",
+          "delivery-reports/2026-02-orbit-golf.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.7854887,
+        "latencyMs": 87
+      },
+      {
+        "id": "provided-sdk-init",
+        "question": "How do I initialize the current Lumen SDK, and what happened to lumen.track?",
+        "answerable": true,
+        "retrieved": [
+          "sdk-notes-v3.md",
+          "meeting-notes/2026-04-20-production-sync.md",
+          "analytics-events.md",
+          "meeting-notes/2026-01-12-production-sync.md",
+          "meeting-notes/2026-06-01-production-sync.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.7653893,
+        "latencyMs": 85
+      },
+      {
+        "id": "provided-audio-pass",
+        "question": "Why are sound assets built in a separate pass?",
+        "answerable": true,
+        "retrieved": [
+          "guides/asset-naming.md",
+          "build-pipeline.md",
+          "incident-postmortem-2026-03.md",
+          "changelogs/lumen-build-4.1.md",
+          "changelogs/lumen-build-4.2.md"
+        ],
+        "hit": true,
+        "hitAtOne": false,
+        "reciprocalRank": 0.5,
+        "confident": true,
+        "topScore": 0.6289691,
+        "latencyMs": 73
+      },
+      {
+        "id": "provided-march-rejections",
+        "question": "What caused the March 2026 AppLovin rejections and what was fixed?",
+        "answerable": true,
+        "retrieved": [
+          "incident-postmortem-2026-03.md",
+          "postmortems/2025-11-analytics-leak.md",
+          "network-specs-applovin.md",
+          "delivery-reports/2026-03-tidal-tycoon.md",
+          "delivery-reports/2026-02-orbit-golf.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.6907623,
+        "latencyMs": 76
+      },
+      {
+        "id": "provided-languages",
+        "question": "Which languages must every playable ship with, and what is the fallback?",
+        "answerable": true,
+        "retrieved": [
+          "localization-guide.md",
+          "guides/review-process.md",
+          "playable-brief-guidelines.md",
+          "postmortems/2025-07-localization-regression.md",
+          "sdk-notes-v3.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.66215736,
+        "latencyMs": 87
+      },
+      {
+        "id": "analytics-ctr",
+        "question": "How is the reported CTR calculated?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2026-04-tidal-tycoon.md",
+          "delivery-reports/2025-06-tidal-tycoon.md",
+          "delivery-reports/2025-05-waffle-rush.md",
+          "delivery-reports/2025-06-orbit-golf.md",
+          "delivery-reports/2026-02-sky-ferry.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": true,
+        "topScore": 0.55068815,
+        "latencyMs": 74
+      },
+      {
+        "id": "asset-naming",
+        "question": "What naming convention do asset files follow?",
+        "answerable": true,
+        "retrieved": [
+          "guides/asset-naming.md",
+          "changelogs/lumen-build-4.1.md",
+          "build-pipeline.md",
+          "network-specs-unity-meta.md",
+          "changelogs/lumen-build-3.9.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.6870743,
+        "latencyMs": 91
+      },
+      {
+        "id": "korean-glyph-regression",
+        "question": "What caused the missing Korean glyphs in July 2025, and how was it prevented?",
+        "answerable": true,
+        "retrieved": [
+          "postmortems/2025-07-localization-regression.md",
+          "meeting-notes/2025-05-19-production-sync.md",
+          "meeting-notes/2025-06-02-production-sync.md",
+          "delivery-reports/2025-09-puzzle-pier.md",
+          "delivery-reports/2025-05-waffle-rush.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.6888866,
+        "latencyMs": 84
+      },
+      {
+        "id": "analytics-leak",
+        "question": "Why was an AppLovin build rejected for an outbound request in November 2025?",
+        "answerable": true,
+        "retrieved": [
+          "postmortems/2025-11-analytics-leak.md",
+          "incident-postmortem-2026-03.md",
+          "changelogs/lumen-build-4.3.md",
+          "network-specs-applovin.md",
+          "delivery-reports/2025-10-merge-marina.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.74399835,
+        "latencyMs": 89
+      },
+      {
+        "id": "build-4-2-changes",
+        "question": "What changed in lumen-build 4.2?",
+        "answerable": true,
+        "retrieved": [
+          "changelogs/lumen-build-4.0.md",
+          "changelogs/lumen-build-4.2.md",
+          "changelogs/lumen-build-4.1.md",
+          "changelogs/lumen-build-4.3.md",
+          "changelogs/lumen-build-3.8.md"
+        ],
+        "hit": true,
+        "hitAtOne": false,
+        "reciprocalRank": 0.5,
+        "confident": true,
+        "topScore": 0.789953,
+        "latencyMs": 80
+      },
+      {
+        "id": "orbit-golf-brief",
+        "question": "What are the must-haves for the Orbit Golf playable?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2025-07-orbit-golf.md",
+          "delivery-reports/2025-11-orbit-golf.md",
+          "delivery-reports/2025-07-orbit-golf.md",
+          "client-briefs/orbit-golf.md",
+          "delivery-reports/2025-06-orbit-golf.md"
+        ],
+        "hit": true,
+        "hitAtOne": false,
+        "reciprocalRank": 0.25,
+        "confident": true,
+        "topScore": 0.65605617,
+        "latencyMs": 81
+      },
+      {
+        "id": "qa-checklist",
+        "question": "What has to be checked before every client delivery?",
+        "answerable": true,
+        "retrieved": [
+          "qa-checklist.md",
+          "guides/review-process.md",
+          "delivery-reports/2025-10-bubble-bakery.md",
+          "delivery-reports/2026-01-sky-ferry.md",
+          "delivery-reports/2026-03-bubble-bakery.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.6511868,
+        "latencyMs": 80
+      },
+      {
+        "id": "incident-ownership",
+        "question": "During an incident, who owns client communication and who owns the fix?",
+        "answerable": true,
+        "retrieved": [
+          "guides/incident-process.md",
+          "guides/review-process.md",
+          "delivery-reports/2026-06-merge-marina.md",
+          "delivery-reports/2025-12-merge-marina.md",
+          "delivery-reports/2025-12-merge-marina.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.60242176,
+        "latencyMs": 83
+      },
+      {
+        "id": "unanswerable-salary",
+        "question": "What is the vacation policy and how much do engineers get paid?",
+        "answerable": false,
+        "retrieved": [
+          "onboarding-new-dev.md",
+          "delivery-reports/2025-06-orbit-golf.md",
+          "meeting-notes/2025-12-01-production-sync.md",
+          "meeting-notes/2025-04-07-production-sync.md",
+          "delivery-reports/2025-05-puzzle-pier.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.39123458,
+        "latencyMs": 85
+      },
+      {
+        "id": "unanswerable-insurance",
+        "question": "Which health insurance provider does the company use?",
+        "answerable": false,
+        "retrieved": [
+          "delivery-reports/2025-06-tidal-tycoon.md",
+          "delivery-reports/2026-05-tidal-tycoon.md",
+          "delivery-reports/2026-05-tidal-tycoon.md",
+          "delivery-reports/2026-04-tidal-tycoon.md",
+          "delivery-reports/2026-06-tidal-tycoon.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.46514815,
+        "latencyMs": 83
+      },
+      {
+        "id": "unanswerable-revenue",
+        "question": "What was revenue in the third quarter of 2026?",
+        "answerable": false,
+        "retrieved": [
+          "delivery-reports/2026-03-cinder-keep.md",
+          "delivery-reports/2026-03-bubble-bakery.md",
+          "delivery-reports/2026-03-tidal-tycoon.md",
+          "delivery-reports/2026-04-cinder-keep.md",
+          "meeting-notes/2026-02-23-production-sync.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.5255547,
+        "latencyMs": 77
+      },
+      {
+        "id": "unanswerable-kubernetes",
+        "question": "How do I configure a Kubernetes ingress controller with TLS?",
+        "answerable": false,
+        "retrieved": [
+          "meeting-notes/2026-05-04-production-sync.md",
+          "meeting-notes/2025-10-20-production-sync.md",
+          "meeting-notes/2026-03-09-production-sync.md",
+          "meeting-notes/2026-01-12-production-sync.md",
+          "meeting-notes/2025-07-07-production-sync.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.52552867,
+        "latencyMs": 72
+      },
+      {
+        "id": "unanswerable-world-knowledge",
+        "question": "What is the capital of France?",
+        "answerable": false,
+        "retrieved": [
+          "delivery-reports/2026-03-cinder-keep.md",
+          "delivery-reports/2026-06-cinder-keep.md",
+          "delivery-reports/2025-05-cinder-keep.md",
+          "delivery-reports/2026-02-cinder-keep.md",
+          "delivery-reports/2026-06-cinder-keep.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.281559,
+        "latencyMs": 69
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "delivery-bubble-bakery-qa",
+        "question": "What did QA find for Bubble Bakery in May 2025?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2025-12-bubble-bakery.md",
+          "delivery-reports/2025-09-bubble-bakery.md",
+          "delivery-reports/2026-02-bubble-bakery.md",
+          "delivery-reports/2026-03-bubble-bakery.md",
+          "delivery-reports/2026-05-bubble-bakery.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": true,
+        "topScore": 0.03252247488101534,
+        "latencyMs": 171
+      },
+      {
+        "id": "delivery-tidal-tycoon-client",
+        "question": "Which client owns Tidal Tycoon, and which network was targeted in March 2026?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2026-03-tidal-tycoon.md",
+          "delivery-reports/2026-06-tidal-tycoon.md",
+          "delivery-reports/2026-05-tidal-tycoon.md",
+          "delivery-reports/2026-02-tidal-tycoon.md",
+          "delivery-reports/2026-01-tidal-tycoon.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.03125763125763126,
+        "latencyMs": 108
+      },
+      {
+        "id": "delivery-merge-marina-network",
+        "question": "Who developed the Merge Marina delivery in January 2026, and which network was it for?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2026-06-merge-marina.md",
+          "delivery-reports/2026-02-merge-marina.md",
+          "delivery-reports/2026-05-merge-marina.md",
+          "delivery-reports/2026-01-merge-marina.md",
+          "delivery-reports/2026-02-merge-marina.md"
+        ],
+        "hit": true,
+        "hitAtOne": false,
+        "reciprocalRank": 0.25,
+        "confident": true,
+        "topScore": 0.030886196246139225,
+        "latencyMs": 77
+      },
+      {
+        "id": "provided-applovin-size",
+        "question": "What is the maximum file size for an AppLovin playable, and how does it ship?",
+        "answerable": true,
+        "retrieved": [
+          "network-specs-applovin.md",
+          "network-specs-unity-meta.md",
+          "incident-postmortem-2026-03.md",
+          "postmortems/2025-11-analytics-leak.md",
+          "company-overview.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.03278688524590164,
+        "latencyMs": 79
+      },
+      {
+        "id": "provided-sdk-init",
+        "question": "How do I initialize the current Lumen SDK, and what happened to lumen.track?",
+        "answerable": true,
+        "retrieved": [
+          "sdk-notes-v3.md",
+          "meeting-notes/2026-04-20-production-sync.md",
+          "meeting-notes/2026-06-01-production-sync.md",
+          "meeting-notes/2026-02-23-production-sync.md",
+          "meeting-notes/2026-03-23-production-sync.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.03252247488101534,
+        "latencyMs": 84
+      },
+      {
+        "id": "provided-audio-pass",
+        "question": "Why are sound assets built in a separate pass?",
+        "answerable": true,
+        "retrieved": [
+          "build-pipeline.md",
+          "guides/asset-naming.md",
+          "incident-postmortem-2026-03.md",
+          "playable-brief-guidelines.md",
+          "changelogs/lumen-build-4.2.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.03252247488101534,
+        "latencyMs": 71
+      },
+      {
+        "id": "provided-march-rejections",
+        "question": "What caused the March 2026 AppLovin rejections and what was fixed?",
+        "answerable": true,
+        "retrieved": [
+          "incident-postmortem-2026-03.md",
+          "postmortems/2025-11-analytics-leak.md",
+          "changelogs/lumen-build-4.2.md",
+          "network-specs-applovin.md",
+          "delivery-reports/2026-01-tidal-tycoon.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.03278688524590164,
+        "latencyMs": 71
+      },
+      {
+        "id": "provided-languages",
+        "question": "Which languages must every playable ship with, and what is the fallback?",
+        "answerable": true,
+        "retrieved": [
+          "localization-guide.md",
+          "playable-brief-guidelines.md",
+          "guides/review-process.md",
+          "qa-checklist.md",
+          "network-specs-unity-meta.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.03278688524590164,
+        "latencyMs": 67
+      },
+      {
+        "id": "analytics-ctr",
+        "question": "How is the reported CTR calculated?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2026-04-tidal-tycoon.md",
+          "analytics-events.md",
+          "delivery-reports/2025-06-tidal-tycoon.md",
+          "sdk-notes-v3.md",
+          "delivery-reports/2025-05-waffle-rush.md"
+        ],
+        "hit": true,
+        "hitAtOne": false,
+        "reciprocalRank": 0.5,
+        "confident": true,
+        "topScore": 0.01639344262295082,
+        "latencyMs": 68
+      },
+      {
+        "id": "asset-naming",
+        "question": "What naming convention do asset files follow?",
+        "answerable": true,
+        "retrieved": [
+          "guides/asset-naming.md",
+          "network-specs-unity-meta.md",
+          "changelogs/lumen-build-4.1.md",
+          "changelogs/lumen-build-3.9.md",
+          "changelogs/lumen-build-4.3.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.03278688524590164,
+        "latencyMs": 69
+      },
+      {
+        "id": "korean-glyph-regression",
+        "question": "What caused the missing Korean glyphs in July 2025, and how was it prevented?",
+        "answerable": true,
+        "retrieved": [
+          "postmortems/2025-07-localization-regression.md",
+          "meeting-notes/2025-05-19-production-sync.md",
+          "meeting-notes/2025-04-21-production-sync.md",
+          "meeting-notes/2025-03-17-production-sync.md",
+          "meeting-notes/2025-06-02-production-sync.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.03278688524590164,
+        "latencyMs": 75
+      },
+      {
+        "id": "analytics-leak",
+        "question": "Why was an AppLovin build rejected for an outbound request in November 2025?",
+        "answerable": true,
+        "retrieved": [
+          "postmortems/2025-11-analytics-leak.md",
+          "incident-postmortem-2026-03.md",
+          "changelogs/lumen-build-4.3.md",
+          "network-specs-applovin.md",
+          "delivery-reports/2025-10-merge-marina.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.03278688524590164,
+        "latencyMs": 72
+      },
+      {
+        "id": "build-4-2-changes",
+        "question": "What changed in lumen-build 4.2?",
+        "answerable": true,
+        "retrieved": [
+          "changelogs/lumen-build-4.2.md",
+          "changelogs/lumen-build-4.0.md",
+          "changelogs/lumen-build-4.1.md",
+          "changelogs/lumen-build-4.3.md",
+          "build-pipeline.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.03252247488101534,
+        "latencyMs": 84
+      },
+      {
+        "id": "orbit-golf-brief",
+        "question": "What are the must-haves for the Orbit Golf playable?",
+        "answerable": true,
+        "retrieved": [
+          "client-briefs/orbit-golf.md",
+          "delivery-reports/2025-06-orbit-golf.md",
+          "delivery-reports/2025-07-orbit-golf.md",
+          "delivery-reports/2025-11-orbit-golf.md",
+          "playable-brief-guidelines.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.032018442622950824,
+        "latencyMs": 85
+      },
+      {
+        "id": "qa-checklist",
+        "question": "What has to be checked before every client delivery?",
+        "answerable": true,
+        "retrieved": [
+          "qa-checklist.md",
+          "guides/review-process.md",
+          "incident-postmortem-2026-03.md",
+          "playable-brief-guidelines.md",
+          "delivery-reports/2025-10-bubble-bakery.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.032266458495966696,
+        "latencyMs": 63
+      },
+      {
+        "id": "incident-ownership",
+        "question": "During an incident, who owns client communication and who owns the fix?",
+        "answerable": true,
+        "retrieved": [
+          "guides/incident-process.md",
+          "delivery-reports/2026-06-merge-marina.md",
+          "guides/review-process.md",
+          "company-overview.md",
+          "meeting-notes/2026-03-23-production-sync.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.03278688524590164,
+        "latencyMs": 85
+      },
+      {
+        "id": "unanswerable-salary",
+        "question": "What is the vacation policy and how much do engineers get paid?",
+        "answerable": false,
+        "retrieved": [
+          "onboarding-new-dev.md",
+          "sdk-notes-v3.md",
+          "delivery-reports/2025-06-orbit-golf.md",
+          "meeting-notes/2025-12-01-production-sync.md",
+          "meeting-notes/2025-04-07-production-sync.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.03252247488101534,
+        "latencyMs": 68
+      },
+      {
+        "id": "unanswerable-insurance",
+        "question": "Which health insurance provider does the company use?",
+        "answerable": false,
+        "retrieved": [
+          "delivery-reports/2025-11-tidal-tycoon.md",
+          "delivery-reports/2025-07-tidal-tycoon.md",
+          "delivery-reports/2025-06-tidal-tycoon.md",
+          "delivery-reports/2026-05-tidal-tycoon.md",
+          "company-overview.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.028594771241830064,
+        "latencyMs": 72
+      },
+      {
+        "id": "unanswerable-revenue",
+        "question": "What was revenue in the third quarter of 2026?",
+        "answerable": false,
+        "retrieved": [
+          "delivery-reports/2026-04-tidal-tycoon.md",
+          "delivery-reports/2026-03-cinder-keep.md",
+          "incident-postmortem-2026-03.md",
+          "delivery-reports/2026-03-bubble-bakery.md",
+          "delivery-reports/2026-03-tidal-tycoon.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.027984344422700584,
+        "latencyMs": 75
+      },
+      {
+        "id": "unanswerable-kubernetes",
+        "question": "How do I configure a Kubernetes ingress controller with TLS?",
+        "answerable": false,
+        "retrieved": [
+          "build-pipeline.md",
+          "sdk-notes-v2.md",
+          "meeting-notes/2026-05-04-production-sync.md",
+          "meeting-notes/2025-10-20-production-sync.md",
+          "postmortems/2025-07-localization-regression.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.0259915611814346,
+        "latencyMs": 85
+      },
+      {
+        "id": "unanswerable-world-knowledge",
+        "question": "What is the capital of France?",
+        "answerable": false,
+        "retrieved": [
+          "localization-guide.md",
+          "meeting-notes/2025-07-07-production-sync.md",
+          "delivery-reports/2026-03-cinder-keep.md",
+          "delivery-reports/2026-06-cinder-keep.md",
+          "delivery-reports/2025-05-cinder-keep.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.030621785881252923,
+        "latencyMs": 67
+      }
+    ],
+    "reranked": [
+      {
+        "id": "delivery-bubble-bakery-qa",
+        "question": "What did QA find for Bubble Bakery in May 2025?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2025-05-bubble-bakery.md",
+          "delivery-reports/2026-05-bubble-bakery.md",
+          "delivery-reports/2025-10-bubble-bakery.md",
+          "delivery-reports/2025-12-bubble-bakery.md",
+          "delivery-reports/2025-09-bubble-bakery.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9972461607963936,
+        "latencyMs": 787
+      },
+      {
+        "id": "delivery-tidal-tycoon-client",
+        "question": "Which client owns Tidal Tycoon, and which network was targeted in March 2026?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2026-01-tidal-tycoon.md",
+          "delivery-reports/2026-03-tidal-tycoon.md",
+          "delivery-reports/2026-04-tidal-tycoon.md",
+          "delivery-reports/2026-05-tidal-tycoon.md",
+          "delivery-reports/2026-06-tidal-tycoon.md"
+        ],
+        "hit": true,
+        "hitAtOne": false,
+        "reciprocalRank": 0.5,
+        "confident": true,
+        "topScore": 0.9990628635259927,
+        "latencyMs": 442
+      },
+      {
+        "id": "delivery-merge-marina-network",
+        "question": "Who developed the Merge Marina delivery in January 2026, and which network was it for?",
+        "answerable": true,
+        "retrieved": [
+          "delivery-reports/2026-06-merge-marina.md",
+          "delivery-reports/2025-12-merge-marina.md",
+          "delivery-reports/2026-01-merge-marina.md",
+          "delivery-reports/2026-05-merge-marina.md",
+          "delivery-reports/2026-02-merge-marina.md"
+        ],
+        "hit": true,
+        "hitAtOne": false,
+        "reciprocalRank": 0.3333333333333333,
+        "confident": true,
+        "topScore": 0.9980548145100785,
+        "latencyMs": 573
+      },
+      {
+        "id": "provided-applovin-size",
+        "question": "What is the maximum file size for an AppLovin playable, and how does it ship?",
+        "answerable": true,
+        "retrieved": [
+          "network-specs-applovin.md",
+          "incident-postmortem-2026-03.md",
+          "network-specs-unity-meta.md",
+          "delivery-reports/2026-05-rooftop-dash.md",
+          "delivery-reports/2026-05-puzzle-pier.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9996761503661941,
+        "latencyMs": 676
+      },
+      {
+        "id": "provided-sdk-init",
+        "question": "How do I initialize the current Lumen SDK, and what happened to lumen.track?",
+        "answerable": true,
+        "retrieved": [
+          "sdk-notes-v3.md",
+          "sdk-notes-v2.md",
+          "meeting-notes/2026-03-23-production-sync.md",
+          "company-overview.md",
+          "meeting-notes/2026-05-04-production-sync.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9980839604638077,
+        "latencyMs": 688
+      },
+      {
+        "id": "provided-audio-pass",
+        "question": "Why are sound assets built in a separate pass?",
+        "answerable": true,
+        "retrieved": [
+          "build-pipeline.md",
+          "guides/asset-naming.md",
+          "changelogs/lumen-build-4.1.md",
+          "changelogs/lumen-build-4.2.md",
+          "incident-postmortem-2026-03.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9984282592924109,
+        "latencyMs": 737
+      },
+      {
+        "id": "provided-march-rejections",
+        "question": "What caused the March 2026 AppLovin rejections and what was fixed?",
+        "answerable": true,
+        "retrieved": [
+          "incident-postmortem-2026-03.md",
+          "postmortems/2025-11-analytics-leak.md",
+          "delivery-reports/2026-04-waffle-rush.md",
+          "delivery-reports/2026-03-tidal-tycoon.md",
+          "network-specs-applovin.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9979586199595933,
+        "latencyMs": 590
+      },
+      {
+        "id": "provided-languages",
+        "question": "Which languages must every playable ship with, and what is the fallback?",
+        "answerable": true,
+        "retrieved": [
+          "localization-guide.md",
+          "qa-checklist.md",
+          "network-specs-unity-meta.md",
+          "playable-brief-guidelines.md",
+          "network-specs-applovin.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9996929866142609,
+        "latencyMs": 924
+      },
+      {
+        "id": "analytics-ctr",
+        "question": "How is the reported CTR calculated?",
+        "answerable": true,
+        "retrieved": [
+          "analytics-events.md",
+          "delivery-reports/2026-06-waffle-rush.md",
+          "delivery-reports/2026-04-tidal-tycoon.md",
+          "delivery-reports/2025-05-waffle-rush.md",
+          "delivery-reports/2025-09-puzzle-pier.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.895242729497071,
+        "latencyMs": 603
+      },
+      {
+        "id": "asset-naming",
+        "question": "What naming convention do asset files follow?",
+        "answerable": true,
+        "retrieved": [
+          "guides/asset-naming.md",
+          "changelogs/lumen-build-4.1.md",
+          "changelogs/lumen-build-4.3.md",
+          "changelogs/lumen-build-3.9.md",
+          "delivery-reports/2025-10-puzzle-pier.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9994126266655001,
+        "latencyMs": 620
+      },
+      {
+        "id": "korean-glyph-regression",
+        "question": "What caused the missing Korean glyphs in July 2025, and how was it prevented?",
+        "answerable": true,
+        "retrieved": [
+          "postmortems/2025-07-localization-regression.md",
+          "changelogs/lumen-build-3.8.md",
+          "meeting-notes/2025-04-21-production-sync.md",
+          "meeting-notes/2025-05-19-production-sync.md",
+          "meeting-notes/2025-06-02-production-sync.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9902356919856113,
+        "latencyMs": 606
+      },
+      {
+        "id": "analytics-leak",
+        "question": "Why was an AppLovin build rejected for an outbound request in November 2025?",
+        "answerable": true,
+        "retrieved": [
+          "postmortems/2025-11-analytics-leak.md",
+          "incident-postmortem-2026-03.md",
+          "meeting-notes/2026-03-23-production-sync.md",
+          "network-specs-applovin.md",
+          "changelogs/lumen-build-4.3.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9998232434016544,
+        "latencyMs": 632
+      },
+      {
+        "id": "build-4-2-changes",
+        "question": "What changed in lumen-build 4.2?",
+        "answerable": true,
+        "retrieved": [
+          "changelogs/lumen-build-4.2.md",
+          "changelogs/lumen-build-4.1.md",
+          "incident-postmortem-2026-03.md",
+          "changelogs/lumen-build-4.0.md",
+          "changelogs/lumen-build-4.3.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9987387997258399,
+        "latencyMs": 648
+      },
+      {
+        "id": "orbit-golf-brief",
+        "question": "What are the must-haves for the Orbit Golf playable?",
+        "answerable": true,
+        "retrieved": [
+          "client-briefs/orbit-golf.md",
+          "delivery-reports/2025-11-orbit-golf.md",
+          "delivery-reports/2025-07-orbit-golf.md",
+          "delivery-reports/2026-02-orbit-golf.md",
+          "delivery-reports/2025-11-orbit-golf.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9952232319157519,
+        "latencyMs": 646
+      },
+      {
+        "id": "qa-checklist",
+        "question": "What has to be checked before every client delivery?",
+        "answerable": true,
+        "retrieved": [
+          "qa-checklist.md",
+          "guides/review-process.md",
+          "meeting-notes/2025-07-21-production-sync.md",
+          "meeting-notes/2025-06-16-production-sync.md",
+          "onboarding-new-dev.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9994650864160087,
+        "latencyMs": 565
+      },
+      {
+        "id": "incident-ownership",
+        "question": "During an incident, who owns client communication and who owns the fix?",
+        "answerable": true,
+        "retrieved": [
+          "guides/incident-process.md",
+          "company-overview.md",
+          "delivery-reports/2025-12-sky-ferry.md",
+          "delivery-reports/2025-12-merge-marina.md",
+          "meeting-notes/2026-03-23-production-sync.md"
+        ],
+        "hit": true,
+        "hitAtOne": true,
+        "reciprocalRank": 1,
+        "confident": true,
+        "topScore": 0.9991866845278885,
+        "latencyMs": 571
+      },
+      {
+        "id": "unanswerable-salary",
+        "question": "What is the vacation policy and how much do engineers get paid?",
+        "answerable": false,
+        "retrieved": [
+          "company-overview.md",
+          "sdk-notes-v3.md",
+          "localization-guide.md",
+          "network-specs-unity-meta.md",
+          "onboarding-new-dev.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.00001351125311960838,
+        "latencyMs": 640
+      },
+      {
+        "id": "unanswerable-insurance",
+        "question": "Which health insurance provider does the company use?",
+        "answerable": false,
+        "retrieved": [
+          "company-overview.md",
+          "playable-brief-guidelines.md",
+          "qa-checklist.md",
+          "delivery-reports/2026-01-tidal-tycoon.md",
+          "delivery-reports/2026-05-tidal-tycoon.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.00001571635544989156,
+        "latencyMs": 569
+      },
+      {
+        "id": "unanswerable-revenue",
+        "question": "What was revenue in the third quarter of 2026?",
+        "answerable": false,
+        "retrieved": [
+          "incident-postmortem-2026-03.md",
+          "changelogs/lumen-build-4.2.md",
+          "delivery-reports/2026-03-bubble-bakery.md",
+          "meeting-notes/2026-02-23-production-sync.md",
+          "delivery-reports/2026-01-waffle-rush.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.00015900709084765103,
+        "latencyMs": 580
+      },
+      {
+        "id": "unanswerable-kubernetes",
+        "question": "How do I configure a Kubernetes ingress controller with TLS?",
+        "answerable": false,
+        "retrieved": [
+          "sdk-notes-v3.md",
+          "qa-checklist.md",
+          "build-pipeline.md",
+          "client-briefs/waffle-rush.md",
+          "network-specs-unity-meta.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.00001965052041699173,
+        "latencyMs": 693
+      },
+      {
+        "id": "unanswerable-world-knowledge",
+        "question": "What is the capital of France?",
+        "answerable": false,
+        "retrieved": [
+          "localization-guide.md",
+          "network-specs-unity-meta.md",
+          "incident-postmortem-2026-03.md",
+          "style-guide-ui.md",
+          "qa-checklist.md"
+        ],
+        "hit": false,
+        "hitAtOne": false,
+        "reciprocalRank": 0,
+        "confident": false,
+        "topScore": 0.000013556866097647287,
+        "latencyMs": 601
+      }
+    ]
+  },
+  "answers": [
+    {
+      "id": "delivery-bubble-bakery-qa",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "delivery-tidal-tycoon-client",
+      "answered": true,
+      "citations": 5,
+      "mentioned": null
+    },
+    {
+      "id": "delivery-merge-marina-network",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "provided-applovin-size",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "provided-sdk-init",
+      "answered": true,
+      "citations": 2,
+      "mentioned": true
+    },
+    {
+      "id": "provided-audio-pass",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "provided-march-rejections",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "provided-languages",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "analytics-ctr",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "asset-naming",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "korean-glyph-regression",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "analytics-leak",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "build-4-2-changes",
+      "answered": true,
+      "citations": 3,
+      "mentioned": null
+    },
+    {
+      "id": "orbit-golf-brief",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "qa-checklist",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    },
+    {
+      "id": "incident-ownership",
+      "answered": true,
+      "citations": 1,
+      "mentioned": null
+    }
+  ]
+}

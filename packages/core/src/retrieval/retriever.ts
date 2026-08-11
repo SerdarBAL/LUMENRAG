@@ -214,11 +214,7 @@ export async function retrieve(options: RetrievalOptions): Promise<RetrievalResu
     query,
     shortlist.map((candidate) => ({
       id: candidate.payload.chunkId,
-      // The heading is included because it is often the most direct statement of what the
-      // passage is about, and the cross-encoder can use it as evidence.
-      text: candidate.payload.heading
-        ? `${candidate.payload.heading}\n${candidate.payload.content}`
-        : candidate.payload.content,
+      text: buildRerankText(candidate.payload),
     })),
   );
   timings.rerankMs = Date.now() - rerankStartedAt;
@@ -296,6 +292,31 @@ function fuse(dense: ChunkPayload[], keyword: ChunkPayload[]): Candidate[] {
     })
     .filter((candidate): candidate is Candidate => candidate !== null)
     .sort((left, right) => right.fusedScore - left.fusedScore);
+}
+
+/**
+ * The text the cross-encoder actually reads.
+ *
+ * It has to carry the same provenance the embedding text carries, and for the same reason.
+ * A delivery report chunk reads "QA findings and fixes / - Cta contrast fell below 4.5:1…"
+ * and never names its client anywhere in the body — the client lives in the filename. Given
+ * only that text, a cross-encoder asked "what did QA find for Bubble Bakery?" correctly
+ * concludes the passage is not about Bubble Bakery, and scores it at zero.
+ *
+ * That is how ninety near-identical delivery reports became unanswerable while dense search
+ * and BM25 were both ranking the right document first: the provenance prefix solved the
+ * problem at the embedding stage, and the reranker then threw the answer away for want of
+ * the same three words.
+ */
+function buildRerankText(payload: ChunkPayload): string {
+  const provenance = [
+    payload.title,
+    payload.client ? `client: ${payload.client}` : null,
+    payload.period ? `period: ${payload.period}` : null,
+    payload.heading,
+  ].filter((part): part is string => part !== null && part.length > 0);
+
+  return `${provenance.join(" | ")}\n${payload.content}`;
 }
 
 function applyStatusPenalty(score: number, status: string): number {

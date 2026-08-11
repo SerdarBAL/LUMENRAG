@@ -9,6 +9,8 @@
 
 export { EMBEDDING_DIMENSIONS, getConfig, type CoreConfig } from "./config";
 
+export { findWorkspaceRoot, resolveFromWorkspaceRoot } from "./paths";
+
 export { readCorpus, type CorpusFile } from "./corpus/reader";
 export { extractMetadata, type DocumentMetadata } from "./corpus/metadata";
 export { chunkDocument, type Chunk } from "./chunking/chunker";

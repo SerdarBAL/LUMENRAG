@@ -482,3 +482,61 @@ things were still wrong, both visible the moment I looked at it:
 
 **Caught by.** Screenshots. Neither is an error in any strict sense; both simply looked
 wrong, and nothing in the toolchain has an opinion about that.
+
+---
+
+## Stage 9: the worst bug in the project, found by accident
+
+### 23. The reranker undid the one fix the corpus was designed to test
+
+**What happened.** While smoke-testing the MCP server I asked it "what did QA find for
+Bubble Bakery?" and it refused. Not a wrong answer — a refusal, on a question the corpus
+answers directly, about a client with eleven delivery reports indexed.
+
+**What made it interesting.** Retrieval was working perfectly. The top five candidates were
+all Bubble Bakery delivery reports; dense search and BM25 had both done their job. The
+cross-encoder then scored every one of them at **0.001** and the confidence gate refused the
+question.
+
+**Cause.** The text handed to the reranker was the heading and the body:
+
+```
+QA findings and fixes
+- Cta contrast fell below 4.5:1 on the client's light background; standard dark scrim applied.
+```
+
+The words "Bubble Bakery" do not appear anywhere in it. The client name lives in the
+filename, which is exactly why the chunker prefixes title, client and period before
+embedding — that prefix is the documented fix for Trap 2, the ninety near-identical delivery
+reports. It was applied at the embedding stage and never at the rerank stage. Asked whether
+a passage that never mentions Bubble Bakery is about Bubble Bakery, the cross-encoder was
+right to say no.
+
+**Fix.** Build the rerank input from the same provenance the embedding text uses.
+
+| Query                                         | Before | After |
+| --------------------------------------------- | ------ | ----- |
+| What did QA find for Bubble Bakery?           | 0.001  | 0.993 |
+| Which client is Bubble Bakery for?            | 0.000  | 0.999 |
+| Bubble Bakery haptics issue                   | 0.000  | 0.993 |
+| What was the fail-to-retry conversion for it? | 0.153  | 0.997 |
+
+Re-checked for regressions afterwards: all five sample questions still return the expected
+document at rank one, and all four unanswerable questions are still refused.
+
+**Why it is in this log.** This was the most damaging bug in the project and it survived six
+stages of green builds. More than half the corpus — ninety of the hundred and forty-two
+documents — was effectively unsearchable, and nothing reported an error, because the failure
+mode of this system is silence: it refuses, politely, and a refusal looks like correct
+behaviour.
+
+Nothing in my testing could have caught it. The five sample questions supplied with the case
+are all answered by reference documents; not one of them asks about a delivery report. I had
+been verifying against the examples I was given, which measured the half of the corpus that
+already worked. It surfaced only because building the MCP server made me type an ordinary
+question that nobody had thought to ask.
+
+The lesson is the same one as entry 21, arriving from a different direction: I keep finding
+the real failures at the edge of what I decided to test. That is the argument for the
+evaluation harness in stage 10, and the first thing I will put in its question set is a
+delivery-report question.

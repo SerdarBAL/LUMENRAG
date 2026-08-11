@@ -100,6 +100,38 @@ its markers in the answer. Everything else on the page stays deliberately quiet.
   "what about the other one?" from conversation history would produce a claim grounded in
   chat rather than in a document.
 
+### The MCP server
+
+Two tools over stdio, both thin wrappers around `packages/core`: `search_documents`
+(passages, scores, source paths) and `answer_question` (grounded prose with citations). A
+client that has its own capable model usually wants the first.
+
+- **stdout belongs to the protocol.** A stray `console.log` anywhere in the process
+  corrupts the JSON-RPC stream and the client disconnects on a parse error. This is the
+  reason the whole codebase logs with `console.warn`/`console.error`, which Node sends to
+  stderr — including "Loading embedding model…" on the first search.
+- **It loads `.env` itself** from `apps/mcp/src/env.ts`, walking up from `import.meta.dirname`
+  rather than the working directory, because an MCP client spawns the command from wherever
+  it likes.
+- **The refusal tells the calling model what to do**: state that the corpus does not cover
+  it, do not answer from general knowledge, do not cite anything. An empty result would
+  otherwise invite the client model to fill the gap from memory, which is the exact failure
+  this project exists to prevent.
+
+Connect from Claude Desktop or Claude Code with:
+
+```json
+{
+  "mcpServers": {
+    "lumen-rag": {
+      "command": "pnpm",
+      "args": ["--filter", "@lumen/mcp", "start"],
+      "cwd": "/absolute/path/to/Playable_Factory"
+    }
+  }
+}
+```
+
 ### How auth fits together
 
 The API signs a JWT with `jose` and stores it in an httpOnly cookie. Next verifies that
@@ -202,6 +234,15 @@ over context that does not answer the question. Passages that score 0.003 are no
 them to the model is how invented citations happen. The evaluation harness passes
 `includeBelowThreshold` to see the full ranked list without disabling the gate.
 
+**Why the reranker sees the provenance prefix too.** The chunker prefixes title, client and
+period before embedding, which is what keeps ninety near-identical delivery reports apart in
+vector space. The cross-encoder needs exactly the same thing: a delivery report chunk reads
+"QA findings and fixes / - Cta contrast fell below 4.5:1…" and never names its client in the
+body, because the client lives in the filename. Fed only that text, the reranker scored
+every Bubble Bakery question at ~0.001 and the confidence gate refused it — while dense
+search and BM25 had both ranked the right document first. Prefixing at the rerank stage
+moved those queries from 0.001 to 0.99.
+
 **Why chunk text lives in Postgres as well as Qdrant.** BM25 needs to read every chunk's
 words to build its index. Scanning is what a relational database is for; Qdrant is for
 similarity search.
@@ -276,8 +317,8 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
 | 6   | Auth end to end                             | done  |
 | 7   | Chat page                                   | done  |
 | 8   | Dashboard                                   | done  |
-| 9   | MCP server                                  | next  |
-| 10  | Evaluation harness                          | todo  |
+| 9   | MCP server                                  | done  |
+| 10  | Evaluation harness                          | next  |
 | 11  | README, AI usage log, polish                | todo  |
 | 12  | Stretch: MCP over OIDC, watcher, deployment | todo  |
 

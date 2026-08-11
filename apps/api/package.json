@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "dotenv -e ../../.env -- tsx watch src/main.ts",
-    "build": "tsup src/main.ts --format esm --target node22 --clean",
-    "start": "node dist/main.js",
+    "start": "dotenv -e ../../.env -- tsx src/main.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
@@ -26,7 +25,6 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "dotenv-cli": "^10.0.0",
-    "tsup": "^8.5.0",
     "tsx": "catalog:",
     "typescript": "catalog:"
   }

@@ -22,6 +22,14 @@ const ConfigSchema = z.object({
    */
   RETRIEVAL_MIN_SCORE: z.coerce.number().min(0).max(1).default(0.12),
 
+  /**
+   * Groq generates the answers. Optional so that ingestion, retrieval and the evaluation
+   * harness all run without a key — only answer generation needs one, and it fails with a
+   * readable message at that point rather than blocking startup.
+   */
+  GROQ_API_KEY: z.string().optional(),
+  GROQ_MODEL: z.string().min(1).default("llama-3.3-70b-versatile"),
+
   CORPUS_PATH: z.string().min(1).default("./corpus"),
 
   /** Where Transformers.js caches downloaded model weights. */

@@ -11,6 +11,15 @@ const EnvSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   API_PORT: z.coerce.number().int().positive().default(4000),
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
+
+  /**
+   * Signs session tokens. Verified by both this server and the Next.js middleware, so the
+   * two must share the value. Short secrets are rejected here rather than quietly
+   * weakening every token the system issues.
+   */
+  JWT_SECRET: z.string().min(16, {
+    error: "JWT_SECRET must be at least 16 characters. Generate one: openssl rand -base64 32",
+  }),
 });
 
 const parsed = EnvSchema.safeParse(process.env);

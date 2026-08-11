@@ -1,13 +1,18 @@
+import { db } from "@lumen/db";
+
 import { env } from "./env";
 import { buildServer } from "./server";
 
-const app = buildServer();
+const app = await buildServer();
 
 /** Finish in-flight requests before exiting, instead of dropping them. */
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.on(signal, () => {
     app.log.info({ signal }, "shutting down");
-    void app.close().then(() => process.exit(0));
+    void app
+      .close()
+      .then(() => db.$disconnect())
+      .then(() => process.exit(0));
   });
 }
 

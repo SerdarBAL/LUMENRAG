@@ -55,6 +55,27 @@ extensions.** `moduleResolution` is `Bundler`, so write `from "./auth"`, not
 `from "./auth.js"`. The `.js` form is correct only when Node executes compiled output, and
 it breaks the Next build here.
 
+### The API surface
+
+Every route validates its input with a schema from `@lumen/shared` and fails with the
+shared `ApiError` envelope. Authorization is re-checked server-side on every admin route —
+the dashboard hiding a link is a courtesy, not a security boundary.
+
+| Route                   | Who    | Notes                                                                 |
+| ----------------------- | ------ | --------------------------------------------------------------------- |
+| `POST /api/auth/login`  | public | 8 attempts/minute; identical response and timing for an unknown email |
+| `POST /api/auth/logout` | public | clears the cookie                                                     |
+| `GET  /api/auth/me`     | user   | who is signed in                                                      |
+| `POST /api/search`      | user   | retrieval only, no LLM call; 30/minute                                |
+| `POST /api/chat`        | user   | SSE stream, or JSON with `Accept: application/json`; 20/minute        |
+| `GET  /api/documents`   | admin  | corpus catalogue, filterable                                          |
+| `POST /api/ingest`      | admin  | runs inline; 409 if a run is already in progress                      |
+| `GET  /api/stats`       | admin  | everything the dashboard overview needs, in one request               |
+
+The chat stream emits `sources` first (retrieval has already finished), then `token`
+events, then `done` with the citations. Errors after the stream opens travel in-band as an
+`error` event, because the 200 status line has long since been sent.
+
 ---
 
 ## 3. Commands
@@ -122,6 +143,12 @@ answer time. Retrieval demotes deprecated chunks; the prompt flags them if they 
 already smaller than a conventional chunk. Splitting aggressively would destroy context, so
 the chunker splits on `##` headings, merges anything under ~200 characters, and leaves small
 documents whole.
+
+**Why the refusal never reaches the model.** When retrieval clears nothing, `/api/chat`
+returns a fixed sentence and no citations without calling Groq at all. Asking a model to
+phrase its own refusal is an invitation for it to soften the refusal into a guess, and a
+model that is not called cannot invent a source. That path costs ~450 ms instead of ~1.5 s,
+which is a pleasant side effect rather than the point.
 
 **Why the confidence gate drops weak passages instead of passing them along.** The
 cross-encoder's score is squashed to 0–1, which makes it comparable across queries and
@@ -194,8 +221,8 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
 | 2   | Shared contracts + database                 | done  |
 | 3   | Ingestion pipeline                          | done  |
 | 4   | Retrieval: BM25, dense, fusion, reranking   | done  |
-| 5   | RAG + API routes                            | next  |
-| 6   | Auth end to end                             | todo  |
+| 5   | RAG + API routes                            | done  |
+| 6   | Auth end to end                             | next  |
 | 7   | Chat page                                   | todo  |
 | 8   | Dashboard                                   | todo  |
 | 9   | MCP server                                  | todo  |

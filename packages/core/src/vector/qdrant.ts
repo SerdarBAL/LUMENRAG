@@ -16,6 +16,12 @@ export interface ChunkPayload {
   title: string;
   docType: string;
   status: string;
+  /**
+   * Title of the document that replaces this one. Carried on the chunk so the answer
+   * prompt can say *what* to use instead of a deprecated document, rather than only that
+   * it is deprecated.
+   */
+  supersededBy: string | null;
   client: string | null;
   period: string | null;
   heading: string | null;

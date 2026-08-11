@@ -225,6 +225,7 @@ async function indexDocument(file: CorpusFile, existingId: string | undefined): 
         title: document.title,
         docType: document.docType,
         status: document.status,
+        supersededBy: document.supersededBy,
         client: document.client,
         period: document.period,
         heading: chunk.heading,

@@ -12,8 +12,11 @@
     "EMBEDDING_PROVIDER",
     "EMBEDDING_MODEL",
     "RERANKER_MODEL",
+    "RETRIEVAL_MIN_SCORE",
+    "MODEL_CACHE_DIR",
     "CORPUS_PATH",
     "API_PORT",
+    "WEB_ORIGIN",
     "NEXT_PUBLIC_API_URL"
   ],
   "tasks": {

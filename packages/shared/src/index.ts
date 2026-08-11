@@ -7,5 +7,9 @@
  * that does not exist). If a response shape changes, both sides fail to compile.
  */
 
+export * from "./admin";
 export * from "./auth";
+export * from "./chat";
+export * from "./corpus";
 export * from "./http";
+export * from "./search";

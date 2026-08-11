@@ -4,22 +4,28 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/main.ts",
+    "dev": "dotenv -e ../../.env -- tsx watch src/main.ts",
     "build": "tsup src/main.ts --format esm --target node22 --clean",
     "start": "node dist/main.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fastify/cookie": "^11.1.2",
     "@fastify/cors": "^11.0.0",
+    "@fastify/rate-limit": "^11.2.0",
     "@lumen/core": "workspace:*",
     "@lumen/db": "workspace:*",
     "@lumen/shared": "workspace:*",
+    "@node-rs/argon2": "^2.0.2",
     "fastify": "^5.6.0",
+    "fastify-plugin": "^6.0.0",
+    "jose": "^6.2.8",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "dotenv-cli": "^10.0.0",
     "tsup": "^8.5.0",
     "tsx": "catalog:",
     "typescript": "catalog:"

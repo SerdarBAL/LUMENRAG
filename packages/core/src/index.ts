@@ -35,6 +35,18 @@ export { Bm25Index, type Bm25Document, type Bm25Hit } from "./retrieval/bm25";
 export { reciprocalRankFusion, RRF_K } from "./retrieval/fusion";
 export { invalidateKeywordIndex, searchKeywords } from "./retrieval/keyword-index";
 export {
+  answerQuestion,
+  extractCitations,
+  streamAnswer,
+  type AnswerEvent,
+  type AnswerOptions,
+  type AnswerResult,
+  type Citation,
+} from "./rag/answer";
+export { getAnswerGenerator, GroqAnswerGenerator, type AnswerGenerator } from "./rag/generator";
+export { buildContext, NOT_COVERED_ANSWER, SYSTEM_PROMPT } from "./rag/prompt";
+
+export {
   retrieve,
   type RetrievalOptions,
   type RetrievalResult,

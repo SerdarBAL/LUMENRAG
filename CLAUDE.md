@@ -64,6 +64,8 @@ pnpm install            # install everything; runs prisma generate via postinsta
 pnpm infra:up           # start Postgres + Qdrant in Docker
 pnpm db:migrate         # apply migrations (non-interactive)
 pnpm db:seed            # create the two demo accounts
+pnpm ingest             # index the corpus (add --force to re-embed everything)
+pnpm retrieve "..."     # run one query through the retrieval pipeline and show why
 pnpm dev                # run all apps
 pnpm build              # build all apps
 pnpm typecheck          # tsc --noEmit everywhere
@@ -121,6 +123,14 @@ already smaller than a conventional chunk. Splitting aggressively would destroy 
 the chunker splits on `##` headings, merges anything under ~200 characters, and leaves small
 documents whole.
 
+**Why the confidence gate drops weak passages instead of passing them along.** The
+cross-encoder's score is squashed to 0–1, which makes it comparable across queries and
+therefore usable as a threshold (`RETRIEVAL_MIN_SCORE`, default 0.12). Below it, retrieval
+returns no passages at all and the caller refuses — the LLM is never asked to improvise
+over context that does not answer the question. Passages that score 0.003 are noise; handing
+them to the model is how invented citations happen. The evaluation harness passes
+`includeBelowThreshold` to see the full ranked list without disabling the gate.
+
 **Why chunk text lives in Postgres as well as Qdrant.** BM25 needs to read every chunk's
 words to build its index. Scanning is what a relational database is for; Qdrant is for
 similarity search.
@@ -166,6 +176,9 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
   `~` for that reason; a caret range drifted to a client that refused to talk to the server.
 - **Qdrant's client uses `query`, not `search`.** The older method is gone. When an API
   looks unfamiliar, read the type definitions in `node_modules` rather than guessing.
+- **`pnpm search` is a built-in pnpm command.** A workspace script by that name is shadowed
+  and never runs — pnpm queries the npm registry instead. The retrieval CLI is therefore
+  called `retrieve`.
 - **Generated files must be excluded from lint.** `next-env.d.ts` and
   `packages/db/generated/` are ignored by ESLint and Prettier.
 - The repository lives inside a OneDrive folder. If file watching or installs behave
@@ -180,8 +193,8 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
 | 1   | Monorepo scaffold                           | done  |
 | 2   | Shared contracts + database                 | done  |
 | 3   | Ingestion pipeline                          | done  |
-| 4   | Retrieval: BM25, dense, fusion, reranking   | next  |
-| 5   | RAG + API routes                            | todo  |
+| 4   | Retrieval: BM25, dense, fusion, reranking   | done  |
+| 5   | RAG + API routes                            | next  |
 | 6   | Auth end to end                             | todo  |
 | 7   | Chat page                                   | todo  |
 | 8   | Dashboard                                   | todo  |

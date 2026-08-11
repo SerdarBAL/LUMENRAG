@@ -28,3 +28,16 @@ export {
 } from "./vector/qdrant";
 
 export { runIngestion, type IngestionOptions, type IngestionSummary } from "./ingest/pipeline";
+
+export { getReranker, CrossEncoderReranker, type Reranker } from "./rerank";
+
+export { Bm25Index, type Bm25Document, type Bm25Hit } from "./retrieval/bm25";
+export { reciprocalRankFusion, RRF_K } from "./retrieval/fusion";
+export { invalidateKeywordIndex, searchKeywords } from "./retrieval/keyword-index";
+export {
+  retrieve,
+  type RetrievalOptions,
+  type RetrievalResult,
+  type RetrievalStrategy,
+  type RetrievedPassage,
+} from "./retrieval/retriever";

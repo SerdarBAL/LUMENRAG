@@ -10,6 +10,7 @@
   },
   "scripts": {
     "ingest": "dotenv -e ../../.env -- tsx src/cli/ingest.ts",
+    "retrieve": "dotenv -e ../../.env -- tsx src/cli/search.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },

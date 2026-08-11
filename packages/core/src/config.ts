@@ -14,6 +14,14 @@ const ConfigSchema = z.object({
   EMBEDDING_PROVIDER: z.enum(["local"]).default("local"),
   EMBEDDING_MODEL: z.string().min(1).default("Xenova/bge-base-en-v1.5"),
 
+  RERANKER_MODEL: z.string().min(1).default("Xenova/ms-marco-MiniLM-L-6-v2"),
+
+  /**
+   * Rerank score below which the system refuses to answer rather than calling the LLM.
+   * Exposed as a variable so the evaluation harness can sweep it without a code change.
+   */
+  RETRIEVAL_MIN_SCORE: z.coerce.number().min(0).max(1).default(0.12),
+
   CORPUS_PATH: z.string().min(1).default("./corpus"),
 
   /** Where Transformers.js caches downloaded model weights. */

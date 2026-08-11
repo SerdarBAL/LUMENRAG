@@ -8,6 +8,7 @@ import { extractMetadata } from "../corpus/metadata";
 import { readCorpus, type CorpusFile } from "../corpus/reader";
 import { getEmbeddingProvider } from "../embedding";
 import { resolveFromWorkspaceRoot } from "../paths";
+import { invalidateKeywordIndex } from "../retrieval/keyword-index";
 import {
   deletePointsByDocument,
   ensureCollection,
@@ -123,6 +124,10 @@ export async function runIngestion(options: IngestionOptions): Promise<Ingestion
     }
 
     summary.removed = await removeDeletedDocuments(seenPaths, report);
+
+    // The BM25 index is built from the chunk rows that were just rewritten, so anything
+    // cached in this process is now stale.
+    invalidateKeywordIndex();
 
     await db.ingestionRun.update({
       where: { id: run.id },

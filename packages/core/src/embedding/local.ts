@@ -38,9 +38,23 @@ export class LocalEmbeddingProvider implements EmbeddingProvider {
   }
 
   async embedQuery(text: string): Promise<number[]> {
-    const [vector] = await this.encode([text]);
+    const [vector] = await this.encode([this.withQueryInstruction(text)]);
     if (!vector) throw new Error("Embedding provider returned no vector for the query");
     return vector;
+  }
+
+  /**
+   * BGE's English models are trained asymmetrically: passages are embedded bare, but
+   * queries are expected to carry this instruction. Omitting it is a small, silent quality
+   * loss — the query lands in a slightly different region of the space than the passages
+   * were indexed into. It applies to queries only, which is why the interface separates
+   * embedQuery from embedDocuments.
+   */
+  private withQueryInstruction(text: string): string {
+    const needsInstruction = /bge-(base|small|large)-en/i.test(this.name);
+    return needsInstruction
+      ? `Represent this sentence for searching relevant passages: ${text}`
+      : text;
   }
 
   private async encode(texts: string[]): Promise<number[][]> {

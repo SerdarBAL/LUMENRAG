@@ -1,0 +1,186 @@
+# CLAUDE.md — working context for this repository
+
+Engineering notes for anyone (human or AI assistant) picking this repository up mid-flight.
+The product design lives in [`prd.md`](./prd.md); this file covers how the code is
+organised, how to run it, and the decisions and gotchas that are not obvious from reading
+the source.
+
+---
+
+## 1. What this is
+
+A TypeScript monorepo that indexes a corpus of internal markdown documents into a vector
+store and answers natural-language questions about them with grounded, cited answers.
+Three surfaces share one retrieval engine: a chat page, an admin dashboard, and an MCP
+server.
+
+Built as a two-day case study. Timebox is the main design constraint: **a focused system
+that works end to end beats an ambitious one that half-works**, and that is the tiebreaker
+for every scope decision.
+
+---
+
+## 2. Repository layout
+
+```
+apps/
+  web/      Next.js 15 (App Router) — chat page, dashboard, login
+  api/      Fastify — auth, search, RAG, ingestion, stats
+  mcp/      MCP server exposing search as a tool
+packages/
+  core/     chunking, embedding, BM25, fusion, reranking, RAG orchestration
+  shared/   Zod schemas + inferred TypeScript types (the cross-boundary contract)
+  db/       Prisma schema, migrations, shared client, seed
+corpus/     the document corpus that gets indexed
+eval/       evaluation harness (stage 10)
+```
+
+Two structural rules hold the design together:
+
+- **`packages/core` is the only implementation of retrieval.** The API, the MCP server and
+  the ingestion CLI all import from it. There must never be a second copy of "search the
+  corpus", or the web UI and an MCP client will silently disagree.
+- **`packages/shared` is the only definition of a wire shape.** Types are inferred from Zod
+  schemas, so validation and types come from one declaration. A changed response shape is a
+  compile error on both sides of the boundary rather than a runtime surprise.
+
+### Internal packages ship raw TypeScript
+
+Workspace packages point `main`/`types` at `./src/index.ts` rather than a build output.
+Consumers compile them: Next via `transpilePackages`, the API via tsx/tsup. This removes
+the "build the library before you can run the app" step.
+
+The consequence to remember: **imports inside workspace packages must not use `.js`
+extensions.** `moduleResolution` is `Bundler`, so write `from "./auth"`, not
+`from "./auth.js"`. The `.js` form is correct only when Node executes compiled output, and
+it breaks the Next build here.
+
+---
+
+## 3. Commands
+
+```bash
+pnpm install            # install everything; runs prisma generate via postinstall
+pnpm infra:up           # start Postgres + Qdrant in Docker
+pnpm db:migrate         # apply migrations (non-interactive)
+pnpm db:seed            # create the two demo accounts
+pnpm dev                # run all apps
+pnpm build              # build all apps
+pnpm typecheck          # tsc --noEmit everywhere
+pnpm lint               # eslint everywhere
+pnpm format             # prettier --write
+pnpm infra:reset        # destroy volumes and start clean
+```
+
+Demo accounts created by the seed:
+
+| Email             | Password    | Role  |
+| ----------------- | ----------- | ----- |
+| `admin@lumen.dev` | `admin1234` | ADMIN |
+| `user@lumen.dev`  | `user1234`  | USER  |
+
+---
+
+## 4. Stack, and why
+
+| Layer          | Choice                                            | Why                                                                      |
+| -------------- | ------------------------------------------------- | ------------------------------------------------------------------------ |
+| Monorepo       | pnpm workspaces + Turborepo                       | Workspace catalogs centralise versions; turbo orders and caches tasks    |
+| Frontend       | Next.js 15 + Tailwind v4                          | Required by the case; App Router allows server-side route protection     |
+| Backend        | Fastify + Zod                                     | Fast, strong TypeScript story, schemas double as types                   |
+| Relational DB  | Postgres + Prisma                                 | Users, document catalogue, chunk text, ingestion runs, query logs        |
+| Vector store   | Qdrant                                            | Payload filtering and named vectors; already familiar from prior work    |
+| Embeddings     | `bge-base-en-v1.5` in-process via Transformers.js | Groq has no embedding endpoint; local keeps the project 100% TypeScript  |
+| Keyword search | BM25 written by hand in `packages/core`           | ~60 lines, no black box, explainable line by line; correct at this scale |
+| Fusion         | Reciprocal Rank Fusion                            | Rank-based, so cosine and BM25 scores need no normalisation between them |
+| Reranking      | MiniLM cross-encoder via Transformers.js          | Reads query and passage together; applied to the top ~20 only            |
+| Generation     | Groq `llama-3.3-70b-versatile`                    | The available API key; low latency, streams well                         |
+| Auth           | JWT (jose) + argon2id, httpOnly cookies           | Stateless, one secret verified by both Next middleware and Fastify       |
+
+### Decisions worth defending out loud
+
+**Why embeddings run inside Node.** Groq only generates text. Rather than take a second
+paid API dependency, the embedding model runs in-process via Transformers.js: ~110 MB
+downloaded once and cached, CPU only, no key. That keeps the whole project TypeScript (as
+the case requires) and means a reviewer on a fresh machine can ingest with no credentials.
+Both the embedder and reranker sit behind interfaces, so switching to Ollama with `bge-m3`
+or a hosted API is one environment variable.
+
+**Why hybrid retrieval, not just vectors.** The corpus contains ~90 delivery reports with
+near-identical structure and vocabulary. Dense search alone smears a question about one
+client across five others, and it is weak on exact identifiers like `lumen.track`. BM25
+covers precisely those cases. Neither is sufficient alone.
+
+**Why deprecation is handled at ingest time, not query time.** `sdk-notes-v2.md` is marked
+deprecated and names its successor in prose. Detecting that once during ingestion and
+storing it as `status` + `supersededBy` is far more reliable than hoping the LLM notices at
+answer time. Retrieval demotes deprecated chunks; the prompt flags them if they still rank.
+
+**Why chunks are small and rarely split.** Corpus documents are 500–1000 bytes — most are
+already smaller than a conventional chunk. Splitting aggressively would destroy context, so
+the chunker splits on `##` headings, merges anything under ~200 characters, and leaves small
+documents whole.
+
+**Why chunk text lives in Postgres as well as Qdrant.** BM25 needs to read every chunk's
+words to build its index. Scanning is what a relational database is for; Qdrant is for
+similarity search.
+
+---
+
+## 5. Conventions
+
+- **TypeScript is strict**, plus `noUnusedLocals`, `noUnusedParameters`,
+  `noImplicitOverride`. Do not loosen `tsconfig.base.json` to make an error go away.
+- **Validate at the edges.** Anything crossing a boundary — HTTP body, environment
+  variable, external API response — is parsed with a Zod schema from `@lumen/shared`.
+- **Environment variables are validated once at startup** and the process exits with a
+  readable message if one is wrong. Never reach into `process.env` deep inside logic.
+- **Errors use the shared `ApiError` envelope**, so the frontend has one error shape.
+- **Comments explain why, not what.** The reader can see what the code does.
+- Prettier at 100 columns, LF endings enforced by `.gitattributes`.
+- Conventional Commit prefixes (`feat:`, `fix:`, `chore:`, `docs:`), subject under ~70
+  characters, blank line, then a body explaining the reasoning.
+
+---
+
+## 6. Environment gotchas discovered the hard way
+
+Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USAGE.md).
+
+- **`prisma migrate dev` blocks in a non-interactive shell.** It waits on a prompt that
+  never comes. In scripts use `prisma migrate diff` to produce the SQL and
+  `prisma migrate deploy` to apply it. Interactively, `migrate dev` is fine.
+- **PowerShell's `Out-File -Encoding utf8` writes a BOM.** Postgres rejects it with
+  `syntax error at or near "﻿"`. Generate SQL through a BOM-free path.
+- **Never `2>&1` when capturing a file.** Prisma writes upgrade notices to stderr; merging
+  streams embedded that banner in the middle of a `.sql` file.
+- **`localhost` resolves to IPv6 `::1` on Windows.** The API binds `0.0.0.0` (IPv4), so
+  `Invoke-WebRequest http://localhost:4000` fails while the server is healthy. Test against
+  `127.0.0.1`.
+- **pnpm 11 blocks install scripts by default.** Approved packages are listed under
+  `allowBuilds` in `pnpm-workspace.yaml` with a comment explaining each.
+- **Generated files must be excluded from lint.** `next-env.d.ts` and
+  `packages/db/generated/` are ignored by ESLint and Prettier.
+- The repository lives inside a OneDrive folder. If file watching or installs behave
+  strangely, sync is the first suspect.
+
+---
+
+## 7. Progress
+
+| #   | Stage                                       | State |
+| --- | ------------------------------------------- | ----- |
+| 1   | Monorepo scaffold                           | done  |
+| 2   | Shared contracts + database                 | done  |
+| 3   | Ingestion pipeline                          | next  |
+| 4   | Retrieval: BM25, dense, fusion, reranking   | todo  |
+| 5   | RAG + API routes                            | todo  |
+| 6   | Auth end to end                             | todo  |
+| 7   | Chat page                                   | todo  |
+| 8   | Dashboard                                   | todo  |
+| 9   | MCP server                                  | todo  |
+| 10  | Evaluation harness                          | todo  |
+| 11  | README, AI usage log, polish                | todo  |
+| 12  | Stretch: MCP over OIDC, watcher, deployment | todo  |
+
+Keep this table current — it is the fastest way to see where the work stands.

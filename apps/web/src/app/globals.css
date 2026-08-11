@@ -19,6 +19,11 @@
   --color-danger: oklch(55% 0.19 25);
   --color-success: oklch(55% 0.13 155);
   --color-warning: oklch(65% 0.14 75);
+
+  /* The wash behind a question's own words where they appear inside a source passage.
+     Deliberately low-chroma: on a dense passage a saturated highlight turns the text into
+     stripes and stops being readable, which defeats the point of showing the source. */
+  --color-highlight: oklch(91% 0.11 95);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -35,6 +40,7 @@
     --color-danger: oklch(70% 0.17 25);
     --color-success: oklch(72% 0.14 155);
     --color-warning: oklch(78% 0.13 75);
+    --color-highlight: oklch(45% 0.09 95);
   }
 }
 

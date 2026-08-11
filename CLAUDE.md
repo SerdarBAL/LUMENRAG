@@ -76,6 +76,30 @@ The chat stream emits `sources` first (retrieval has already finished), then `to
 events, then `done` with the citations. Errors after the stream opens travel in-band as an
 `error` event, because the 200 status line has long since been sent.
 
+### The chat page
+
+Each turn owns its own passages and citations, so scrolling back to an earlier answer still
+shows the evidence it was built from. A single shared sources panel would make history
+unverifiable the moment a second question is asked, which would defeat the point of citing
+anything.
+
+The one interaction worth the effort is the link between a claim and its source: hovering
+or clicking `[2]` lights, expands and scrolls to source 2, and hovering a source card lights
+its markers in the answer. Everything else on the page stays deliberately quiet.
+
+- **Sources are collapsed to four lines by default.** Five full passages beside a
+  three-paragraph answer buries the answer they exist to support.
+- **Uncited passages are dimmed, not hidden.** What retrieval considered and rejected is
+  worth seeing.
+- **The refusal is styled as information, not as an error.** Nothing went wrong when the
+  corpus does not cover a question.
+- **No markdown library.** The model emits paragraphs, short lists and inline code; those
+  four cases are rendered directly as React elements, so no answer built from retrieved
+  text ever passes through `dangerouslySetInnerHTML`.
+- **No multi-turn memory.** Each question is answered from the corpus alone. Resolving
+  "what about the other one?" from conversation history would produce a claim grounded in
+  chat rather than in a document.
+
 ### How auth fits together
 
 The API signs a JWT with `jose` and stores it in an httpOnly cookie. Next verifies that
@@ -250,8 +274,8 @@ Recorded so they are not rediscovered. Fuller detail in [`AI_USAGE.md`](./AI_USA
 | 4   | Retrieval: BM25, dense, fusion, reranking   | done  |
 | 5   | RAG + API routes                            | done  |
 | 6   | Auth end to end                             | done  |
-| 7   | Chat page                                   | next  |
-| 8   | Dashboard                                   | todo  |
+| 7   | Chat page                                   | done  |
+| 8   | Dashboard                                   | next  |
 | 9   | MCP server                                  | todo  |
 | 10  | Evaluation harness                          | todo  |
 | 11  | README, AI usage log, polish                | todo  |
